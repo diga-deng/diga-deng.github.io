@@ -22,3 +22,65 @@
 @media (max-width: 700px) {
   .digo-collaboration { padding: 20px; }
 }
+
+/* The recruitment poster is live text so it stays readable on small screens. */
+.digo-recruitment {
+  --poster-ink: #133b71;
+  --poster-text: #284b78;
+  --poster-accent: #1555bc;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: 36px;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 100% 6%, rgba(118, 188, 255, .64), transparent 47%), radial-gradient(ellipse at 0% 100%, rgba(175, 211, 255, .52), transparent 65%), linear-gradient(145deg, #f4faff, #dbeeff 65%, #c4e4ff);
+  box-shadow: 0 18px 48px rgba(44, 102, 175, .12), inset 0 1px 0 #fff;
+  scroll-margin-top: calc(var(--header-height) + 24px);
+  color: var(--poster-text);
+}
+.digo-recruitment-content { position: relative; z-index: 1; }
+.digo-recruitment .digo-recruitment-eyebrow { margin: 0 0 28px; color: var(--poster-ink); font-size: .875rem; font-weight: 650; letter-spacing: .13em; }
+.digo-recruitment h3 { margin: 0 0 22px; padding: 0; color: var(--poster-ink); font-size: clamp(3.25rem, 6.8vw, 5.5rem); font-weight: 800; line-height: .98; letter-spacing: -.055em; }
+.digo-recruitment h3 span { color: var(--poster-accent); }
+.digo-recruitment .digo-recruitment-lead { max-width: 31rem; margin: 0 0 20px; color: var(--poster-ink); font-size: clamp(1.125rem, 2vw, 1.375rem); font-weight: 600; line-height: 1.5; }
+.digo-recruitment .digo-recruitment-intro { max-width: 37rem; margin: 0 0 28px; font-size: 1rem; line-height: 1.75; }
+.digo-recruitment-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; padding: 25px 0; margin: 0 0 22px; list-style: none; border-top: 1px solid rgba(36, 88, 150, .19); border-bottom: 1px solid rgba(36, 88, 150, .19); }
+.digo-recruitment-roles li { min-width: 0; }
+.digo-recruitment-roles h4 { margin: 0 0 7px; color: var(--poster-ink); font-size: 1rem; line-height: 1.5; }
+.digo-recruitment-roles p { margin: 0; font-size: 1rem; line-height: 1.65; }
+.digo-recruitment .digo-recruitment-model { margin: 0 0 18px; font-size: 1rem; font-weight: 600; color: var(--poster-ink); }
+.digo-recruitment-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.digo-recruitment-actions a { display: inline-flex; align-items: center; min-height: 48px; font-size: 1rem; font-weight: 650; }
+.digo-recruitment .digo-recruitment-apply { padding: 11px 20px; border-radius: 12px; color: #fff; background: #1555bc; box-shadow: 0 6px 18px rgba(29, 78, 164, .18); }
+.digo-recruitment .digo-recruitment-apply:hover { background: #0e439b; text-decoration: none; }
+.digo-recruitment .digo-recruitment-connect { color: var(--poster-ink); text-decoration: underline; text-underline-offset: 4px; }
+.digo-recruitment .digo-recruitment-email { display: inline-block; margin-top: 18px; color: var(--poster-text); font-size: .875rem; overflow-wrap: anywhere; }
+.digo-recruitment a:focus-visible { outline: 3px solid var(--poster-accent); outline-offset: 5px; }
+.digo-recruitment-art { position: absolute; z-index: 0; top: -30px; right: -112px; width: 380px; height: 480px; transform: rotate(-23deg); pointer-events: none; opacity: .75; }
+.digo-recruitment-art span { position: absolute; inset: 55px 34px; border: 1px solid rgba(255, 255, 255, .9); border-radius: 46% 46% 48% 48%; background: linear-gradient(125deg, rgba(255, 255, 255, .66), rgba(187, 224, 255, .12) 43%, rgba(62, 135, 225, .18)); box-shadow: inset 12px 12px 25px rgba(255, 255, 255, .28), 10px 13px 40px rgba(47, 117, 203, .1); }
+.digo-recruitment-art span:nth-child(2) { transform: translate(-48px, 36px) rotate(20deg); opacity: .72; }
+.digo-recruitment-art span:nth-child(3) { transform: translate(-96px, 72px) rotate(40deg); opacity: .5; }
+.digo-recruitment-download { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; margin: 12px 2px 0; font-size: .875rem; }
+.digo-recruitment-download a { display: inline-flex; align-items: center; min-height: 44px; }
+.digo-recruitment-download span { color: var(--muted); }
+:root[data-theme="dark"] .digo-recruitment { --poster-ink: #edf6ff; --poster-text: #cedff2; --poster-accent: #a3d0ff; border-color: rgba(187, 219, 250, .25); background: radial-gradient(ellipse at 100% 6%, rgba(57, 119, 190, .45), transparent 47%), linear-gradient(145deg, #172c49, #19395e 65%, #234d75); box-shadow: 0 18px 48px rgba(0, 10, 30, .2), inset 0 1px 0 rgba(208, 233, 255, .15); }
+:root[data-theme="dark"] .digo-recruitment-art { opacity: .28; }
+:root[data-theme="dark"] .digo-recruitment-roles { border-color: rgba(171, 207, 245, .25); }
+:root[data-theme="dark"] .digo-recruitment .digo-recruitment-apply { color: #122f57; background: #bddfff; }
+:root[data-theme="dark"] .digo-recruitment .digo-recruitment-apply:hover { background: #dbedff; }
+@media (max-width: 1100px) {
+  .digo-recruitment-roles { grid-template-columns: minmax(0, 1fr); }
+  .digo-recruitment-art { right: -210px; opacity: .45; }
+}
+@media (max-width: 700px) {
+  .digo-recruitment { padding: 24px 20px; border-radius: 20px; }
+  .digo-recruitment .digo-recruitment-eyebrow { letter-spacing: .07em; }
+  .digo-recruitment-art { right: -245px; opacity: .35; }
+  .digo-recruitment-break { display: none; }
+}
+@media (max-width: 380px) {
+  .digo-recruitment { padding: 24px 16px; }
+  .digo-recruitment h3 { font-size: 2.8rem; }
+}

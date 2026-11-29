@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img" aria-labelledby="title desc">
+  <title id="title">DIGO is hiring — early team and collaborators</title>
+  <desc id="desc">Help build autonomous intelligence for brands and manufacturing. Researchers and engineers; designers and creative directors; brand, marketing and operations experts; manufacturing and supply chain partners. Experts contribute knowledge, methods, rules, and aesthetic and cultural frameworks. DIGO is developing agents to explore, design, and operate autonomously, starting with clothing and its own D2C brands. Contact digadeng9939@outlook.com or visit diga-deng.github.io.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2f9ff"/><stop offset=".52" stop-color="#e1f0ff"/><stop offset="1" stop-color="#a9d4ff"/></linearGradient>
+    <radialGradient id="glow" cx="1" cy="0" r="1"><stop stop-color="#6fb7fb" stop-opacity=".56"/><stop offset="1" stop-color="#c2e3ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".76"/><stop offset=".45" stop-color="#c8e6ff" stop-opacity=".14"/><stop offset="1" stop-color="#3f8ae3" stop-opacity=".22"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".48"/><stop offset="1" stop-color="#e8f4ff" stop-opacity=".12"/></linearGradient>
+    <clipPath id="canvas"><rect width="1200" height="1500" rx="36"/></clipPath>
+  </defs>
+  <g clip-path="url(#canvas)">
+    <rect width="1200" height="1500" fill="url(#background)"/>
+    <rect width="1200" height="1000" fill="url(#glow)"/>
+    <g fill="url(#glass)" stroke="#fff" stroke-opacity=".8" stroke-width="2" transform="translate(970 250) rotate(-24)">
+      <ellipse rx="185" ry="325"/>
+      <ellipse rx="185" ry="325" transform="translate(-68 45) rotate(22)" opacity=".75"/>
+      <ellipse rx="185" ry="325" transform="translate(-136 90) rotate(44)" opacity=".5"/>
+    </g>
+    <rect x="23" y="23" width="1154" height="1454" rx="27" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+    <g font-family="Arial, Helvetica, sans-serif" fill="#133b71">
+      <text x="72" y="90" font-size="23" font-weight="700" letter-spacing="3">EARLY TEAM &amp; COLLABORATORS</text>
+      <text x="65" y="255" font-size="144" font-weight="800" letter-spacing="-7">DIGO IS</text>
+      <text x="65" y="390" font-size="144" font-weight="800" letter-spacing="-7" fill="#1555bc">HIRING.</text>
+      <text x="72" y="470" font-size="38" font-weight="700">Help build autonomous intelligence</text>
+      <text x="72" y="521" font-size="38" font-weight="700">for brands and manufacturing.</text>
+      <g font-size="28" fill="#284b78">
+        <text x="72" y="591">Experts contribute knowledge, methods, rules, and aesthetic</text>
+        <text x="72" y="633">and cultural frameworks. We’re developing agents to explore,</text>
+        <text x="72" y="675">design, and operate autonomously.</text>
+      </g>
+      <g fill="url(#card)" stroke="#fff" stroke-opacity=".75">
+        <rect x="72" y="728" width="514" height="204" rx="20"/>
+        <rect x="614" y="728" width="514" height="204" rx="20"/>
+        <rect x="72" y="956" width="514" height="218" rx="20"/>
+        <rect x="614" y="956" width="514" height="218" rx="20"/>
+      </g>
+      <g font-size="29" font-weight="700">
+        <text x="98" y="775">Researchers &amp; Engineers</text>
+        <text x="640" y="775">Designers &amp;</text>
+        <text x="640" y="812">Creative Directors</text>
+        <text x="98" y="1003">Brand, Marketing</text>
+        <text x="98" y="1040">&amp; Operations</text>
+        <text x="640" y="1003">Manufacturing</text>
+        <text x="640" y="1040">&amp; Supply Chain</text>
+      </g>
+      <g font-size="26" fill="#284b78">
+        <text x="98" y="831">Multimodal reasoning, autonomous</text>
+        <text x="98" y="867">systems, learning, and evaluation.</text>
+        <text x="640" y="855">Design knowledge, methods, rules,</text>
+        <text x="640" y="891">aesthetic and cultural frameworks.</text>
+        <text x="98" y="1083">Reusable decision frameworks</text>
+        <text x="98" y="1119">from brand building, growth,</text>
+        <text x="98" y="1155">and operations.</text>
+        <text x="640" y="1083">Materials, processes, sampling,</text>
+        <text x="640" y="1119">and physical validation.</text>
+      </g>
+      <text x="72" y="1237" font-size="29" font-weight="700">Starting with clothing and our own D2C brands.</text>
+      <a href="https://diga-deng.github.io/#coffee-chat"><rect x="72" y="1280" width="410" height="74" rx="14" fill="#1555bc"/><text x="107" y="1327" font-size="28" font-weight="700" fill="#fff">LET’S BUILD TOGETHER</text></a>
+      <a href="mailto:digadeng9939@outlook.com"><text x="72" y="1404" font-size="27">digadeng9939@outlook.com</text></a>
+      <a href="https://diga-deng.github.io/#digo-recruitment"><text x="1128" y="1404" text-anchor="end" font-size="27">diga-deng.github.io</text></a>
+      <text x="72" y="1444" font-size="21" letter-spacing="2" fill="#45678e">DIGO · BEYOND IMAGINATION</text>
+    </g>
+  </g>
+</svg>
