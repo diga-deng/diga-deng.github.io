@@ -1,0 +1,238 @@
+/* Soft blue glass surfaces, based on the approved gradient preview. */
+:root {
+  --ink: #2d3142;
+  --muted: #58657a;
+  --paper: #e6f2ff;
+  --surface: #f4f9ff;
+  --soft: rgba(231, 243, 255, .6);
+  --line: rgba(83, 134, 183, .19);
+  --field-border: rgba(80, 132, 184, .36);
+  --page-width: 1320px;
+  --header-height: 80px;
+  --nav-height: 60px;
+  --sky-gradient:
+    radial-gradient(ellipse at 44% -12%, rgba(255, 255, 255, .96), rgba(245, 251, 255, .58) 32%, transparent 66%),
+    radial-gradient(ellipse at 100% 10%, rgba(143, 205, 248, .4), transparent 60%),
+    radial-gradient(ellipse at 0% 100%, rgba(145, 203, 246, .48), transparent 60%),
+    linear-gradient(135deg, #d9edff, #dcefff 46%, #cbe7fc);
+  --glass-fill: linear-gradient(125deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, .29) 30%, rgba(243, 250, 255, .13) 65%, rgba(199, 229, 252, .27));
+  --glass-edge: rgba(255, 255, 255, .2);
+  --glass-rim: linear-gradient(125deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .42) 23%, rgba(255, 255, 255, .06) 51%, rgba(198, 227, 250, .13) 80%, rgba(255, 255, 255, .18));
+  --glass-shadow: 0 15px 44px rgba(42, 107, 168, .085), 0 3px 10px rgba(42, 107, 168, .025);
+  --glass-nested: linear-gradient(130deg, rgba(255, 255, 255, .28), rgba(240, 249, 255, .1));
+  --glass-button: linear-gradient(125deg, rgba(255, 255, 255, .7), rgba(219, 239, 255, .62) 45%, rgba(181, 220, 253, .45));
+  --glass-button-edge: rgba(136, 185, 228, .25);
+  --glass-button-shadow: 0 4px 10px rgba(48, 107, 165, .09), inset 0 1px 0 rgba(255, 255, 255, .7);
+  --portrait-fill: linear-gradient(135deg, rgba(255, 255, 255, .84), rgba(222, 241, 255, .16));
+  --portrait-edge: rgba(255, 255, 255, .6);
+}
+
+:root[data-theme="dark"] {
+  --ink: #e7eef8;
+  --muted: #b3c3d7;
+  --accent: #9acaff;
+  --accent-hover: #c6e3ff;
+  --accent-soft: #243f60;
+  --paper: #101d2f;
+  --surface: #192d45;
+  --soft: rgba(31, 55, 82, .72);
+  --line: rgba(142, 183, 221, .2);
+  --field-border: #4a6a8d;
+  --sky-gradient:
+    radial-gradient(ellipse at 42% -10%, rgba(67, 111, 154, .35), transparent 64%),
+    radial-gradient(ellipse at 100% 10%, rgba(35, 93, 139, .24), transparent 60%),
+    radial-gradient(ellipse at 0% 100%, rgba(36, 86, 135, .3), transparent 60%),
+    linear-gradient(135deg, #101c2d, #152a40 55%, #13263d);
+  --glass-fill: linear-gradient(125deg, rgba(119, 163, 205, .16), rgba(67, 111, 153, .12) 35%, rgba(22, 43, 66, .27));
+  --glass-edge: rgba(167, 204, 237, .12);
+  --glass-rim: linear-gradient(125deg, rgba(211, 233, 255, .38), rgba(152, 190, 226, .15) 25%, rgba(141, 185, 225, .03) 60%, rgba(141, 185, 225, .1));
+  --glass-shadow: 0 15px 44px rgba(0, 7, 20, .2), 0 3px 10px rgba(0, 7, 20, .08);
+  --glass-nested: linear-gradient(130deg, rgba(108, 153, 195, .09), rgba(25, 46, 69, .18));
+  --glass-button: linear-gradient(125deg, rgba(132, 185, 234, .22), rgba(62, 115, 165, .22) 50%, rgba(51, 94, 137, .15));
+  --glass-button-edge: rgba(155, 200, 240, .23);
+  --glass-button-shadow: 0 4px 10px rgba(0, 9, 23, .14), inset 0 1px 0 rgba(212, 234, 255, .16);
+  --portrait-fill: linear-gradient(135deg, rgba(202, 229, 255, .3), rgba(89, 143, 190, .06));
+  --portrait-edge: rgba(188, 222, 253, .27);
+}
+
+body { min-height: 100vh; isolation: isolate; }
+
+/* A fixed canvas keeps the same gentle gradient visible throughout long pages. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--sky-gradient);
+}
+
+.masthead-inner,
+.profile,
+#main-content > section,
+.site-footer {
+  position: relative;
+  background: var(--glass-fill);
+  background-clip: padding-box;
+  border: 1px solid var(--glass-edge);
+  border-radius: 28px;
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(115%);
+  backdrop-filter: blur(18px) saturate(115%);
+}
+
+/* Only the rim is painted: its highlight fades instead of outlining every edge. */
+@supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  .masthead-inner::before,
+  .profile::before,
+  #main-content > section::before,
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--glass-rim);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+.masthead {
+  padding: 18px var(--page-gutter) 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.masthead-inner {
+  max-width: calc(var(--page-width) - 2 * var(--page-gutter));
+  min-height: calc(var(--nav-height) + 2px);
+  padding: 0 26px;
+  border-radius: 24px;
+  -webkit-backdrop-filter: blur(24px) saturate(115%);
+  backdrop-filter: blur(24px) saturate(115%);
+}
+.section-nav a { min-height: var(--nav-height); }
+.section-nav a::after { height: 3px; bottom: 9px; }
+.theme-toggle:hover, .menu-toggle:hover { background: var(--glass-nested); }
+.menu-toggle { border-radius: 12px; }
+
+.page {
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px var(--page-gutter) 36px;
+}
+.profile {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  padding: 26px 24px;
+}
+.profile-photo {
+  width: 176px;
+  margin: 0 auto 20px;
+  padding: 5px;
+  background: var(--portrait-fill);
+  border-color: var(--portrait-edge);
+  box-shadow: 0 5px 16px rgba(37, 94, 150, .08);
+}
+.social { margin-top: 24px; }
+.social a { min-height: 44px; }
+#main-content > section { padding: 28px 32px 30px; margin-bottom: 24px; }
+#coffee-chat { padding-bottom: 32px; }
+.site-footer { padding: 24px 28px; }
+.startup-intro { color: var(--ink); }
+
+.startup-card,
+.coffee-card,
+.coffee-message-box {
+  background: var(--glass-nested);
+  border-color: var(--line);
+  border-radius: 18px;
+}
+
+:root .coffee-invite .coffee-button,
+.startup-status,
+.startup-contact,
+.project-link,
+.project-filters button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--glass-button);
+  border-color: var(--glass-button-edge);
+  box-shadow: var(--glass-button-shadow);
+}
+:root .coffee-invite .coffee-button:hover,
+.startup-contact:hover,
+.project-link:hover { border-color: var(--field-border); }
+[data-theme="dark"] .coffee-card .coffee-button { background: #346fae; border-color: #568ec5; }
+[data-theme="dark"] .coffee-card .coffee-button:hover { background: #2b619c; }
+
+@media (max-width: 1100px) {
+  .page { grid-template-columns: 220px minmax(0, 1fr); gap: 22px; }
+  .profile { padding: 24px 20px; }
+  .profile-photo { width: 166px; }
+  #main-content > section { padding: 26px; }
+}
+
+@media (max-width: 900px) {
+  :root { --page-gutter: 22px; }
+  .page { grid-template-columns: 200px minmax(0, 1fr); gap: 20px; }
+  .masthead-inner { padding: 0 22px; }
+  .profile { padding: 22px 18px; }
+  .profile-photo { width: 144px; }
+  #main-content > section { padding: 24px; }
+}
+
+@media (max-width: 700px) {
+  :root { --page-gutter: 16px; --header-height: 74px; --nav-height: 58px; }
+  .masthead { padding-top: 12px; }
+  .masthead-inner { padding: 6px 14px; border-radius: 20px; }
+  .section-nav { gap: 0 22px; padding-top: 6px; }
+  .section-nav a { min-height: 44px; }
+  .section-nav a::after { bottom: 3px; }
+  .page { padding: 20px var(--page-gutter) 28px; }
+  .profile {
+    position: static;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 0 20px;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 24px;
+  }
+  .profile-photo { width: 108px; padding: 3px; margin: 0; }
+  .social { margin-top: 18px; }
+  #main-content > section { padding: 24px 22px; margin-bottom: 20px; border-radius: 24px; }
+  .site-footer { padding: 22px; border-radius: 24px; }
+}
+
+@media (max-width: 380px) {
+  :root { --page-gutter: 12px; }
+  .masthead-inner { padding-right: 10px; padding-left: 10px; }
+  .mobile-name { font-size: 16px; }
+  .profile { grid-template-columns: 82px minmax(0, 1fr); gap: 0 14px; padding: 18px; }
+  .profile-photo { width: 82px; }
+  .identity h1 { font-size: 22px; }
+  #main-content > section { padding: 22px 18px; }
+  .startup-card { padding: 18px 14px; }
+}
+
+@media (min-width: 701px) and (max-height: 760px) {
+  .profile { position: static; }
+}
+
+@media (forced-colors: active) {
+  body::before,
+  .masthead-inner::before,
+  .profile::before,
+  #main-content > section::before,
+  .site-footer::before { display: none; }
+  .masthead-inner, .profile, #main-content > section, .site-footer {
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
