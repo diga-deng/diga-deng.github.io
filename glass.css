@@ -236,3 +236,23 @@ body::before {
     backdrop-filter: none;
   }
 }
+
+
+/* University mark beside the school and degree. */
+.education-entry {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding: 8px 0 6px;
+}
+.education-logo { display: block; width: 100%; height: auto; }
+.education-details { min-width: 0; }
+.education-details h3 { margin: 0 0 5px; }
+.education-details p { margin: 0; font-size: 17px; line-height: 1.6; }
+[data-theme="dark"] .education-logo { filter: brightness(0) invert(1); }
+@media (max-width: 600px) {
+  .education-entry { grid-template-columns: 104px minmax(0, 1fr); gap: 20px; }
+  .education-details h3 { font-size: 17px; }
+  .education-details p { font-size: 16px; }
+}
