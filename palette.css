@@ -1,0 +1,26 @@
+/* Light-blue color-block palette (light theme only). */
+:root:not([data-theme="dark"]) {
+  --paper: #f4f5f8;
+  --ink: #1c1f2e;
+  --accent: #002fa7;
+  --line: rgba(0, 47, 167, .14);
+  --sky-gradient: linear-gradient(180deg, #f5f6fa, #eceff6);
+}
+:root:not([data-theme="dark"]) .masthead-inner { background: #dfe6ff; border-color: #c9d4fb; }
+:root:not([data-theme="dark"]) .masthead-inner a,
+:root:not([data-theme="dark"]) .masthead-inner button { color: #1b2f78; }
+:root:not([data-theme="dark"]) .section-nav a.active { color: #002fa7; }
+:root:not([data-theme="dark"]) .profile { background: linear-gradient(165deg, #d6e0ff, #e6ecff); border: 1px solid #c3cff8; }
+:root:not([data-theme="dark"]) .profile h1 { color: #0f2470; }
+:root:not([data-theme="dark"]) .profile .identity a { color: #e0562f; }
+:root:not([data-theme="dark"]) #about,
+:root:not([data-theme="dark"]) #startups,
+:root:not([data-theme="dark"]) #research { background: #ffffff; }
+:root:not([data-theme="dark"]) .startup-card { background: #fff8dc; border-color: #f1df9a; }
+:root:not([data-theme="dark"]) .digo-collaboration { background: #f4f6ff; border: 1px solid #d3dcff; border-top: 4px solid #3d63d6; }
+:root:not([data-theme="dark"]) .digo-collaboration:nth-child(2) { border-top-color: #ff6b4a; }
+:root:not([data-theme="dark"]) .digo-collaboration:nth-child(3) { border-top-color: #ffc93c; }
+:root:not([data-theme="dark"]) .digo-collaboration:nth-child(4) { border-top-color: #2bb08a; }
+:root:not([data-theme="dark"]) #education,
+:root:not([data-theme="dark"]) .site-footer { background: #dfe6ff; }
+:root:not([data-theme="dark"]) #coffee-chat { background: #fff8dc; }
