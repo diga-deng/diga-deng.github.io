@@ -142,3 +142,8 @@
   .live-count dd { font-size: 2.75rem; }
   .live-screen { padding: 18px 16px; }
 }
+
+/* Where we go deepest */
+.digo-collaborators > .deep-title { margin-top: 34px; }
+:root:not([data-theme="dark"]) .deep .digo-collaboration { border-top-color: #2bb08a; }
+:root:not([data-theme="dark"]) .deep .digo-collaboration:nth-child(2) { border-top-color: #ffc93c; }
