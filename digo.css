@@ -142,3 +142,11 @@
 .digo-collaborators > .deep-title { margin-top: 34px; }
 :root:not([data-theme="dark"]) .deep .digo-collaboration { border-top-color: #2bb08a; }
 :root:not([data-theme="dark"]) .deep .digo-collaboration:nth-child(2) { border-top-color: #ffc93c; }
+
+/* Live number beside the opening line */
+.partner-live { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 20px; padding: 9px 16px; border-radius: 12px; background: #0b0b0c; color: #e9e9ec; font-size: .9375rem; line-height: 1.5; }
+.partner-live[hidden] { display: none; }
+.partner-dot { width: 8px; height: 8px; border-radius: 50%; background: #d4ff3a; animation: live-pulse 2s ease-in-out infinite; }
+.partner-tag { color: #d4ff3a; font-size: .8125rem; font-weight: 650; letter-spacing: .08em; }
+.partner-live b { color: #fff; font-size: 1.375rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .partner-dot { animation: none; } }
