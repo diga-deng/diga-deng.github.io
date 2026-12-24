@@ -150,3 +150,7 @@
 .partner-tag { color: #d4ff3a; font-size: .8125rem; font-weight: 650; letter-spacing: .08em; }
 .partner-live b { color: #fff; font-size: 1.375rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .partner-dot { animation: none; } }
+
+/* Material + Shape = Product */
+.digo-collaborators > .formula { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px clamp(6px, 2vw, 14px); margin: 0 0 16px; font-size: clamp(1.0625rem, 5.2vw, 2.25rem); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+.formula i { font-style: normal; font-weight: 400; opacity: .55; }
