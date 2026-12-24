@@ -154,3 +154,13 @@
 /* Material + Shape = Product */
 .digo-collaborators > .formula { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px clamp(6px, 2vw, 14px); margin: 0 0 16px; font-size: clamp(1.0625rem, 5.2vw, 2.25rem); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
 .formula i { font-style: normal; font-weight: 400; opacity: .55; }
+
+/* Who to write to, and the folded earlier work */
+.coffee-who { margin: 0 0 20px; padding: 0; list-style: none; }
+.coffee-who li { margin: 0 0 8px; line-height: 1.6; }
+.earlier { margin: 24px 0; padding: 0 33px; border: 1px solid var(--line); border-radius: 22px; }
+.earlier > summary { padding: 18px 0; cursor: pointer; color: var(--muted); font-size: .9375rem; }
+.earlier[open] { padding-bottom: 28px; }
+.earlier #research, .earlier #education { background: transparent !important; }
+.earlier #education { margin-top: 28px; }
+@media (max-width: 600px) { .earlier { padding: 0 20px; } }

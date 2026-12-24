@@ -37,27 +37,16 @@
     updateThemeButton();
   });
 
-  const filterGroup = document.querySelector('.project-filters');
-  const filters = [...document.querySelectorAll('[data-project-filter]')];
-  const projects = [...document.querySelectorAll('.project')];
-  function filterProjects(mode) {
-    projects.forEach(project => { project.hidden = mode === 'selected' && project.dataset.selected !== 'true'; });
-    filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.projectFilter === mode)));
-    scheduleActiveSection();
-  }
-  filters.forEach(button => button.addEventListener('click', () => filterProjects(button.dataset.projectFilter)));
-  filterGroup.hidden = false;
-
-  // Always expose an incoming deep link, even when its project is filtered out.
+  // Always expose an incoming deep link, even when it sits inside the folded earlier work.
   function revealHashTarget() {
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch (_) { return; }
     const target = document.getElementById(id);
     if (!target) return;
-    const project = target.closest('.project');
-    if (project && project.hidden) {
-      filterProjects('all');
-      target.scrollIntoView({ block: 'start' });
+    const fold = target.closest('details.earlier');
+    if (fold && !fold.open) {
+      fold.open = true;
+      window.setTimeout(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }), 150);
     }
     if (target.id === 'leave-message') target.open = true;
   }
