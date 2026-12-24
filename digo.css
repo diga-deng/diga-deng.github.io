@@ -96,17 +96,12 @@
 #designers .digo-recruitment h2 { border: 0; }
 #designers .digo-recruitment h3 { margin: 0 0 8px; color: var(--poster-ink); font-size: 1.125rem; line-height: 1.5; }
 .rule-example { margin: 0 0 32px; padding: 22px 24px; border-radius: 18px; background: rgba(255, 255, 255, .62); color: var(--poster-text); }
-.rule-example .rule-text { margin: 0 0 18px; color: var(--poster-accent); font-size: 1.25rem; font-weight: 650; line-height: 1.5; }
-.rule-example ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.rule-example li { display: grid; gap: 8px; justify-items: center; font-size: 1rem; text-align: center; }
-.rule-example li svg { width: 100%; max-width: 160px; height: auto; fill: var(--poster-accent); }
-.rule-example .line { fill: none; stroke: var(--poster-accent); stroke-width: 4; stroke-linecap: round; }
-.rule-example .thick { stroke-width: 9; }
+.rule-example .rule-text { margin: 0 0 6px; color: var(--poster-accent); font-size: 1.25rem; font-weight: 650; line-height: 1.5; }
+.rule-example .rule-result { margin: 0; font-size: 1rem; }
 :root[data-theme="dark"] .rule-example { background: rgba(8, 24, 46, .38); }
 @media (max-width: 480px) {
   .digo-recruitment h2 { font-size: 2.75rem; }
   .rule-example { padding: 18px 16px; }
-  .rule-example ul { gap: 10px; }
 }
 @media (max-width: 380px) {
   .digo-recruitment h2 { font-size: 2.35rem; }
