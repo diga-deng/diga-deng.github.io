@@ -40,7 +40,8 @@ def need(condition, reason):
 def call(*cmd, check=True, env=SAFE):
     result = subprocess.run(cmd, env=env, capture_output=True, text=True, check=False, timeout=90)
     if check and result.returncode:
-        raise RuntimeError(f'{Path(cmd[0]).name} {cmd[1]} failed: {result.stderr.strip()[:240]}')
+        action = Path(cmd[2]).name if cmd[:2] == ('/usr/bin/sudo', '-n') else Path(cmd[0]).name
+        raise RuntimeError(f'{action} failed: {result.stderr.strip()[:240]}')
     return result.stdout.strip()
 
 
@@ -169,23 +170,44 @@ def guard():
         except KeyError:
             continue
         raise ValueError('Existing service account or group')
-    call('/usr/bin/sudo','-n','-v')
+    check_access()
+
+
+def check_access():
+    # Credential validation (-v) can demand a password despite a matching
+    # NOPASSWD command rule. Do not prompt, refresh credentials or change policy.
+    try:
+        admin('/usr/bin/true')
+    except RuntimeError as exc:
+        raise RuntimeError('SUDO CHECK FAILED before installation. ' + str(exc)) from None
 
 
 def install(work, expected, dispatch_id):
     guard()
-    admin('/usr/sbin/useradd', '--system', '--user-group', '--no-create-home',
-          '--home-dir', STATE, '--shell', '/usr/sbin/nologin', 'diga-map')
-    admin('/usr/bin/mkdir', '-m', '0755', ROOT)
-    admin('/usr/bin/cp', '-RP', '--no-preserve=mode,ownership', work/'code'/'server', work/'code'/'deps', ROOT)
-    admin('/usr/bin/chmod', '-R', 'u=rwX,go=rX', ROOT)
-    admin('/usr/bin/install', '-m', '0640', '-g', 'diga-map', work/'city.mmdb', ROOT/'city.mmdb')
-    admin('/usr/bin/mkdir', '-m', '0700', STATE)
-    admin('/usr/bin/install', '-m', '0600', '-o', 'diga-map', '-g', 'diga-map',
-          work/'views.db', STATE/'views.db')
-    admin('/usr/bin/chown','diga-map:diga-map', STATE)
-    admin('/usr/bin/install', '-m', '0644', work/UNIT, TARGET)
-    admin('/usr/bin/systemctl','daemon-reload')
+    steps = [
+        ('/usr/sbin/useradd', '--system', '--user-group', '--no-create-home',
+              '--home-dir', STATE, '--shell', '/usr/sbin/nologin', 'diga-map'),
+        ('/usr/bin/mkdir', '-m', '0755', ROOT),
+        ('/usr/bin/cp', '-RP', '--no-preserve=mode,ownership', work/'code'/'server', work/'code'/'deps', ROOT),
+        ('/usr/bin/chmod', '-R', 'u=rwX,go=rX', ROOT),
+        ('/usr/bin/install', '-m', '0640', '-g', 'diga-map', work/'city.mmdb', ROOT/'city.mmdb'),
+        ('/usr/bin/mkdir', '-m', '0700', STATE),
+        ('/usr/bin/install', '-m', '0600', '-o', 'diga-map', '-g', 'diga-map',
+              work/'views.db', STATE/'views.db'),
+        ('/usr/bin/chown','diga-map:diga-map', STATE),
+        ('/usr/bin/install', '-m', '0644', work/UNIT, TARGET),
+        ('/usr/bin/systemctl','daemon-reload'),
+    ]
+    # Verify permission for the exact system actions before the first write.
+    # Every actual action still goes through sudo -n independently.
+    lifecycle = [('/usr/bin/systemctl', op, UNIT) for op in ('start', 'stop', 'enable', 'disable')]
+    for step in steps + lifecycle:
+        try:
+            call('/usr/bin/sudo', '-n', '-l', '--', *step)
+        except RuntimeError:
+            raise RuntimeError('SUDO POLICY CHECK FAILED before installation for ' + step[0]) from None
+    for step in steps:
+        admin(*step)
     need(status(UNIT, 'FragmentPath') == str(TARGET) and not status(UNIT,'DropInPaths'),
          'Unexpected unit source')
     try:
