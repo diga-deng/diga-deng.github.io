@@ -1,0 +1,28 @@
+[Unit]
+Description=Portfolio visitor counter
+After=network.target
+StartLimitBurst=3
+StartLimitIntervalSec=120
+
+[Service]
+User=diga-map
+Group=diga-map
+WorkingDirectory=/opt/diga-map
+StateDirectory=diga-map
+StateDirectoryMode=0700
+UMask=0077
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStartPre=/opt/diga-map/venv/bin/python /opt/diga-map/preflight.py
+ExecStart=/opt/diga-map/venv/bin/gunicorn --bind 127.0.0.1:18437 --workers 1 --threads 3 --timeout 15 app:application
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target
