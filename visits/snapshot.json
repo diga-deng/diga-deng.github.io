@@ -1,0 +1,295 @@
+{
+  "through": "2026-12-30",
+  "pageViews": 289,
+  "countryCount": 7,
+  "places": [
+    {
+      "country": "US",
+      "region": "Washington",
+      "city": "Seattle",
+      "views": 188,
+      "lat": 48,
+      "lon": -122
+    },
+    {
+      "country": "US",
+      "region": "",
+      "city": "",
+      "views": 29,
+      "lat": null,
+      "lon": null
+    },
+    {
+      "country": "US",
+      "region": "California",
+      "city": "San Jose",
+      "views": 12,
+      "lat": 37,
+      "lon": -122
+    },
+    {
+      "country": "US",
+      "region": "Nebraska",
+      "city": "Springfield",
+      "views": 6,
+      "lat": 41,
+      "lon": -96
+    },
+    {
+      "country": "US",
+      "region": "California",
+      "city": "Lamont",
+      "views": 5,
+      "lat": 35,
+      "lon": -119
+    },
+    {
+      "country": "SG",
+      "region": "",
+      "city": "",
+      "views": 4,
+      "lat": null,
+      "lon": null
+    },
+    {
+      "country": "AU",
+      "region": "",
+      "city": "",
+      "views": 4,
+      "lat": null,
+      "lon": null
+    },
+    {
+      "country": "SE",
+      "region": "Norrbotten County",
+      "city": "Luleå",
+      "views": 3,
+      "lat": 66,
+      "lon": 22
+    },
+    {
+      "country": "US",
+      "region": "Washington",
+      "city": "",
+      "views": 3,
+      "lat": null,
+      "lon": null
+    },
+    {
+      "country": "US",
+      "region": "Washington",
+      "city": "Kent",
+      "views": 2,
+      "lat": 47,
+      "lon": -122
+    },
+    {
+      "country": "US",
+      "region": "Illinois",
+      "city": "Chicago",
+      "views": 2,
+      "lat": 42,
+      "lon": -88
+    },
+    {
+      "country": "US",
+      "region": "California",
+      "city": "Los Angeles",
+      "views": 2,
+      "lat": 34,
+      "lon": -118
+    },
+    {
+      "country": "US",
+      "region": "Washington",
+      "city": "Federal Way",
+      "views": 2,
+      "lat": 47,
+      "lon": -122
+    },
+    {
+      "country": "US",
+      "region": "Washington",
+      "city": "Bothell",
+      "views": 2,
+      "lat": 48,
+      "lon": -122
+    },
+    {
+      "country": "CA",
+      "region": "British Columbia",
+      "city": "Vancouver",
+      "views": 2,
+      "lat": 49,
+      "lon": -123
+    },
+    {
+      "country": "SG",
+      "region": "",
+      "city": "Singapore",
+      "views": 2,
+      "lat": 1,
+      "lon": 104
+    },
+    {
+      "country": "US",
+      "region": "Florida",
+      "city": "Naples",
+      "views": 2,
+      "lat": 26,
+      "lon": -82
+    },
+    {
+      "country": "XX",
+      "region": "",
+      "city": "",
+      "views": 1,
+      "lat": null,
+      "lon": null
+    },
+    {
+      "country": "US",
+      "region": "Arizona",
+      "city": "",
+      "views": 1,
+      "lat": null,
+      "lon": null
+    },
+    {
+      "country": "US",
+      "region": "California",
+      "city": "Alameda",
+      "views": 1,
+      "lat": 38,
+      "lon": -122
+    },
+    {
+      "country": "US",
+      "region": "Oregon",
+      "city": "Boardman",
+      "views": 1,
+      "lat": 46,
+      "lon": -120
+    },
+    {
+      "country": "US",
+      "region": "Pennsylvania",
+      "city": "Philadelphia",
+      "views": 1,
+      "lat": 40,
+      "lon": -75
+    },
+    {
+      "country": "US",
+      "region": "California",
+      "city": "Oakland",
+      "views": 1,
+      "lat": 38,
+      "lon": -122
+    },
+    {
+      "country": "CA",
+      "region": "Ontario",
+      "city": "Toronto",
+      "views": 1,
+      "lat": 44,
+      "lon": -79
+    },
+    {
+      "country": "US",
+      "region": "New York",
+      "city": "Queens",
+      "views": 1,
+      "lat": 41,
+      "lon": -74
+    },
+    {
+      "country": "US",
+      "region": "Idaho",
+      "city": "",
+      "views": 1,
+      "lat": null,
+      "lon": null
+    },
+    {
+      "country": "US",
+      "region": "Washington",
+      "city": "Bellevue",
+      "views": 1,
+      "lat": 48,
+      "lon": -122
+    },
+    {
+      "country": "US",
+      "region": "California",
+      "city": "",
+      "views": 1,
+      "lat": null,
+      "lon": null
+    },
+    {
+      "country": "US",
+      "region": "New York",
+      "city": "New York",
+      "views": 1,
+      "lat": 41,
+      "lon": -74
+    },
+    {
+      "country": "US",
+      "region": "California",
+      "city": "Fontana",
+      "views": 1,
+      "lat": 34,
+      "lon": -117
+    },
+    {
+      "country": "GB",
+      "region": "England",
+      "city": "",
+      "views": 1,
+      "lat": null,
+      "lon": null
+    },
+    {
+      "country": "US",
+      "region": "Iowa",
+      "city": "Council Bluffs",
+      "views": 1,
+      "lat": 41,
+      "lon": -96
+    },
+    {
+      "country": "BR",
+      "region": "São Paulo",
+      "city": "São Paulo",
+      "views": 1,
+      "lat": -24,
+      "lon": -47
+    },
+    {
+      "country": "US",
+      "region": "California",
+      "city": "Colton",
+      "views": 1,
+      "lat": 34,
+      "lon": -117
+    },
+    {
+      "country": "US",
+      "region": "Washington",
+      "city": "Redmond",
+      "views": 1,
+      "lat": 48,
+      "lon": -122
+    },
+    {
+      "country": "GB",
+      "region": "",
+      "city": "",
+      "views": 1,
+      "lat": null,
+      "lon": null
+    }
+  ]
+}
