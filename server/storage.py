@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, value TEXT NOT NULL);
 
 @contextmanager
 def connection(path=None):
-    db = sqlite3.connect(str(path or DB), timeout=5)
+    db = sqlite3.connect(str(path or DB), timeout=5, uri=True)
     try:
         with db:
             yield db

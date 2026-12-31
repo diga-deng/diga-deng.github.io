@@ -167,13 +167,11 @@
     finally {clearTimeout(timer);}
   }
   if (detail) read(placesURL,false);
+  // Local copies and previews use only the static map.
+  if (location.origin !== 'https://diga-deng.github.io') return;
   const updateMap = () => read(base+'/api/stats',true);
   updateMap();
-  if (detail) return;
-  // Read-only previews, privacy opt-outs, and the statistics page never count.
-  if (location.origin !== 'https://diga-deng.github.io' ||
-      navigator.doNotTrack === '1' || window.doNotTrack === '1' ||
-      navigator.globalPrivacyControl === true) return;
+  if (detail || blocked) return;
   const id = crypto.randomUUID();
   const browserId = browserForMonth();
   async function record(attempt = 0) {

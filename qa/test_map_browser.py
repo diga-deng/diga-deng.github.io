@@ -127,7 +127,7 @@ class MapTests(unittest.TestCase):
         if req.method == "POST" and self.lose_ack and len(self.posts) == 1:
             # Server committed, but client only sees a transient network failure.
             return route.abort()
-        if u.path == "/api/stats" and req.method == "GET":
+        if u.path == "/api/stats" and req.method == "GET" and out["status"] == 200:
             self.stats_reads += 1
             self.last_stats = json.loads(body)
             if self.bad_stats:
@@ -186,10 +186,8 @@ class MapTests(unittest.TestCase):
     def test_delayed_refresh_keeps_open_country_and_keyboard_focus(self):
         p = self.page()
         self.defer_stats = True
-        with p.expect_response("**/visits/snapshot.json") as snapshot:
-            p.goto(MAP)
-        snapshot.value.finished()
-        p.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))")
+        p.goto(MAP)
+        expect(p.locator("details[data-country='US']")).to_have_count(1)
         self.assertEqual(1, len(self.held))
         expect(p.locator("[data-stamp]")).to_have_text("Through Dec 30, 2026")
         summary = p.locator("summary").filter(has_text="United States")
