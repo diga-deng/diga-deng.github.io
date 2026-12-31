@@ -52,3 +52,5 @@ jobs:
           persist-credentials: false
       - name: Verify isolated service, mainland locations and read-only restart on an ephemeral runner
         run: /usr/bin/python3 -B server/check_install.py
+      - name: Check TLS and route isolation on loopback with a disposable local certificate
+        run: /usr/bin/python3 -B server/check_https.py

@@ -1,0 +1,59 @@
+{
+    admin off
+    auto_https disable_redirects
+    skip_install_trust
+    persist_config off
+    servers {
+        protocols h1 h2
+        strict_sni_host on
+        timeouts {
+            read_header 8s
+            read_body 8s
+            write 15s
+            idle 30s
+        }
+        max_header_size 16KB
+    }
+    log default {
+        output discard
+    }
+}
+
+https://{$MAP_HOST}:443 {
+    bind 0.0.0.0
+    tls {
+        issuer acme {
+            disable_http_challenge
+        }
+    }
+    header {
+        -Server
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+        Cache-Control no-store
+    }
+    @stats {
+        path /api/stats
+        method GET OPTIONS
+    }
+    @visit {
+        path /api/visit
+        method POST OPTIONS
+    }
+    route {
+        request_body {
+            max_size 512
+        }
+        reverse_proxy @stats 127.0.0.1:18437 {
+            header_up X-Real-IP {remote_host}
+            header_up -Cookie
+            header_up -Authorization
+        }
+        reverse_proxy @visit 127.0.0.1:18437 {
+            header_up X-Real-IP {remote_host}
+            header_up -Cookie
+            header_up -Authorization
+        }
+        respond 404
+    }
+}
