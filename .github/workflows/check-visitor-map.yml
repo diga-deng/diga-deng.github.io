@@ -1,0 +1,17 @@
+name: Validate visitor map imports
+on:
+  push:
+    branches: [visitor-map/aws-service-20261231]
+    paths: ['server/**', '.github/workflows/check-visitor-map.yml']
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s server -v
+      - run: node --check visitors.js
