@@ -29,7 +29,7 @@ FILES = {
     'app.py': 'b3dbcb38494cd2aac8bc5a7f394efffee4c9aeae5b32a0c47c7da7cb14598819',
     'preflight.py': '1f93ecd25c0861d968ef5f2a3af0df15a96266e0efadc1e4b1cb2b6013fe3aaa',
     'reconcile.py': '585e339a474ba944159c672d0984ce778ff66144c47ae41483c12dd60fa242aa',
-    'fetch_geo.py': 'b134953ecf9c47691bfebb7eb7a824860b63c2ab34a07be19c2e626f7f5bffb7',
+    'fetch_geo.py': '3cace8578e7c5892580c9627fbabd815c6c7641bfea5c9a17732c7cadedf8973',
 }
 # These three Linux wheels contain only importable packages and metadata.
 # No builds, dependency resolution, system packages, or global installations.

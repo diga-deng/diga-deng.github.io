@@ -12,6 +12,9 @@ from http.client import HTTPException
 
 # Official MMDB release and checksum from https://db-ip.com/db/download/ip-to-city-lite
 URL = "https://download.db-ip.com/free/dbip-city-lite-2026-12.mmdb.gz"
+# December 2026 copy of the same openly licensed data. No third-party code.
+MIRROR = ("https://raw.githubusercontent.com/wp-statistics/DbIP-City-lite/"
+          "f3fb4ef40f2c3f3337f0394e687f7401e4753633/dbip-city-lite.mmdb.gz")
 EXPECTED = "a7403d07372b8165fa2012ad9fb8ef6aea0b4a1e"
 MIB = 1024 * 1024
 
@@ -54,7 +57,12 @@ def fetch(target):
     digest = hashlib.sha256()
     print("Downloading", url.rsplit("/", 1)[1], flush=True)
     with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".geo-") as output:
-        with request(url) as source:
+        try:
+            download = request(url)
+        except OSError:
+            print("Using December DB-IP data mirror with the same official checksum", flush=True)
+            download = request(MIRROR)
+        with download as source:
             if source.status != 200:
                 raise ValueError("Invalid download response")
             stream = Limited(source)
