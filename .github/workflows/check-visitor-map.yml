@@ -2,7 +2,7 @@ name: Validate visitor map imports
 on:
   push:
     branches: [visitor-map/aws-service-20261231]
-    paths: ['server/**', '.github/workflows/check-visitor-map.yml']
+    paths: ['visitors.js', 'server/**', '.github/workflows/check-visitor-map.yml']
 permissions:
   contents: read
 jobs:
