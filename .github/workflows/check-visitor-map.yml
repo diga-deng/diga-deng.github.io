@@ -15,3 +15,25 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s server -v
       - run: node --check visitors.js
+      - name: Check the public portfolio and visitor map without making a visit
+        run: |
+          python3 - <<'PY'
+          import json,urllib.request
+          def read(url):
+              with urllib.request.urlopen(url,timeout=12) as r:
+                  assert r.status==200
+                  return r.read().decode("utf8")
+          home="https://diga-deng.github.io/"
+          for path,fragment in [("","data-world"),("visits/","data-details"),("visits/world.svg","World coastlines"),("visitors.js?v=20261231-map","function normalize"),("visitors.css?v=20261231-map",".atlas-panel")]:
+              assert fragment in read(home+path),path
+              print("CHECK: live",path or "/")
+          snap=json.loads(read(home+"visits/snapshot.json"))
+          assert snap["pageViews"]==sum(p["views"] for p in snap["places"])
+          print("CHECK: fallback",snap["pageViews"],snap["countryCount"])
+          try:
+              live=json.loads(read("https://diga-visitor-map.leafy-ocean-6866.chatgpt.site/api/stats"))
+              print("CHECK: public API schema",list(live),list(live["places"][0]))
+              print("CHECK: stats summary",sum(int(p.get("views",0)) for p in live["places"]))
+          except Exception as e:
+              print("CHECK: legacy service unavailable",type(e).__name__)
+          PY
