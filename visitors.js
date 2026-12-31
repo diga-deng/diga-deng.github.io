@@ -1,64 +1,115 @@
 (() => {
   'use strict';
-  const base = "https://diga-visitor-map.leafy-ocean-6866.chatgpt.site";
-  const image = document.querySelector('[data-visitor-map]');
-  const link = document.querySelector('[data-visitor-stats]');
-  const status = document.querySelector('[data-visitor-status]');
-  if (!image || !link || !status) return;
-  const regions = document.querySelector('[data-visitor-regions]');
-  let regionsRequest;
-  const countryNames = typeof Intl.DisplayNames === 'function'
-    ? new Intl.DisplayNames(['en'], { type: 'region' }) : null;
-
-  async function updateRegions() {
-    if (!regions) return;
-    if (regionsRequest) regionsRequest.abort();
-    const controller = new AbortController();
-    regionsRequest = controller;
-    const timeout = setTimeout(() => controller.abort(), 8000);
-    try {
-      const response = await fetch(base + '/api/stats', {
-        mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer',
-        signal: controller.signal
-      });
-      if (!response.ok) throw new Error('Statistics unavailable');
-      const data = await response.json();
-      if (!Array.isArray(data.places)) throw new Error('Locations unavailable');
-      const names = [];
-      const seen = new Set();
-      // Use the same places as the map; never substitute example locations.
-      for (const place of data.places) {
-        if (!place || typeof place !== 'object') continue;
-        const city = typeof place.city === 'string' ? place.city.trim() : '';
-        const region = typeof place.region === 'string' ? place.region.trim() : '';
-        const country = typeof place.country === 'string' ? place.country.trim().toUpperCase() : '';
-        const countryName = /^[A-Z]{2}$/.test(country) && country !== 'XX'
-          ? (countryNames ? countryNames.of(country) : country) : '';
-        const name = city || region || countryName;
-        if (!name || seen.has(name.toLowerCase())) continue;
-        seen.add(name.toLowerCase());
-        names.push(name);
+  const root = document.querySelector('[data-world]');
+  if (!root) return;
+  const base = 'https://diga-visitor-map.leafy-ocean-6866.chatgpt.site';
+  const detail = root.hasAttribute('data-details');
+  const placesURL = new URL('visits/snapshot.json', document.currentScript.src);
+  const get = sel => root.querySelector(sel);
+  const fmt = n => n.toLocaleString('en-US');
+  const names = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['en'], {type: 'region'}) : null;
+  const nameOf = c => c === 'XX' ? 'Location unavailable' : (names?.of(c) || c);
+  const element = (type, text) => {
+    const el = document.createElement(type);
+    if (text != null) el.textContent = text;
+    return el;
+  };
+  const number = n => n == null || n === '' ? NaN : Number(n);
+  function normalize(data) {
+    if (!Array.isArray(data.places)) return;
+    const countries = new Map();
+    let sum = 0;
+    for (const place of data.places) {
+      const views = number(place.views ?? place.count ?? place.pageViews);
+      if (!Number.isSafeInteger(views) || views <= 0) return;
+      const country = /^[A-Z]{2}$/.test(place.country) ? place.country : 'XX';
+      const city = String(place.city || '').trim();
+      const region = String(place.region || '').trim();
+      if (!countries.has(country)) countries.set(country,{country,views:0,places:[]});
+      const group = countries.get(country);
+      group.views += views;
+      sum += views;
+      group.places.push({city,region,views,lat:number(place.lat ?? place.latitude),lon:number(place.lon ?? place.lng ?? place.longitude)});
+    }
+    const total = number(data.pageViews ?? data.totalViews ?? data.total ?? data.views ?? sum);
+    if (sum !== total || total < 289) return;
+    const groups = [...countries.values()].sort((a,b)=>b.views-a.views);
+    return {groups,total,count:groups.filter(g=>g.country!=='XX').length};
+  }
+  let displayed = 0;
+  let live = false;
+  function show(data, isLive) {
+    const state = normalize(data);
+    if (!state || state.total < displayed || (live && !isLive)) return;
+    displayed = state.total;
+    live = isLive;
+    get('[data-views]').textContent = fmt(state.total);
+    get('[data-countries]').textContent = fmt(state.count);
+    get('[data-stamp]').textContent = isLive ? 'All-time views' : 'Through ' + new Date(data.through+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'});
+    const points = get('[data-points]');
+    const list = get('[data-list]');
+    const pins = new Map();
+    list?.replaceChildren();
+    for (const g of state.groups) {
+      const cities = new Map();
+      for (const p of g.places) {
+        const key = p.city ? [p.city, p.region].filter(Boolean).join(', ') : (p.region ? p.region + ' · city unavailable' : 'City unavailable');
+        cities.set(key,(cities.get(key)||0)+p.views);
+        if (!p.city || !(Math.abs(p.lat)<=86 && p.lat>=-64 && Math.abs(p.lon)<=180)) continue;
+        const xy = [(180+Math.round(p.lon))*3,(86-Math.round(p.lat))*3];
+        const k = xy.join('/');
+        if (!pins.has(k)) pins.set(k,{xy,views:0,labels:new Set()});
+        const pin = pins.get(k);
+        pin.views += p.views;
+        pin.labels.add(p.city);
       }
-      // A slower request must not overwrite a newer map refresh.
-      if (regionsRequest !== controller) return;
-      regions.textContent = names.length ? 'Visitors: ' + names.join(' · ') : '';
-      regions.hidden = names.length === 0;
-    } catch (_) {
-      // Keep the map usable if the optional region summary cannot be loaded.
-    } finally {
-      clearTimeout(timeout);
+      if (!list) continue;
+      const item = element('details');
+      const label = element('summary');
+      label.append(element('span',nameOf(g.country)),element('b',fmt(g.views)));
+      item.append(label);
+      if (g.country !== 'XX') {
+        for (const [city,n] of [...cities].sort((a,b)=>b[1]-a[1])) {
+          const row = element('div');
+          row.append(element('span',city),element('b',fmt(n)));
+          item.append(row);
+        }
+      } else item.append(element('p','These views had no country information.'));
+      list.append(item);
+    }
+    if (pins.size) {
+      points.replaceChildren();
+      for (const pin of [...pins.values()].sort((a,b)=>b.views-a.views)) {
+        const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+        dot.setAttribute('cx',String(pin.xy[0]));
+        dot.setAttribute('cy',String(pin.xy[1]));
+        dot.setAttribute('r',String((detail ? 4 : 6) + Math.log2(pin.views)*1.3));
+        const title = document.createElementNS(dot.namespaceURI,'title');
+        title.textContent = [...pin.labels].join(' · ') + ' — ' + fmt(pin.views) + (pin.views===1?' view':' views');
+        dot.append(title);
+        points.append(dot);
+      }
+    }
+    const estimate = get('[data-estimate]');
+    if (estimate && isLive && Number.isSafeInteger(data.uniqueBrowsers) && data.uniqueBrowsers>0 &&
+        /^\d{4}-\d{2}-\d{2}$/.test(data.uniqueSince)) {
+      estimate.textContent = fmt(data.uniqueBrowsers) + ' distinct browsers since ' + data.uniqueSince + ' · estimate';
+      estimate.hidden = false;
     }
   }
-  const updateMap = () => {
-    const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-    image.src = base + '/map.svg?theme=' + theme + '&v=' + Date.now();
-    link.href = base + '/?theme=' + theme;
-    updateRegions();
-  };
-  image.addEventListener('error', () => { status.hidden = false; });
-  image.addEventListener('load', () => { status.hidden = true; });
-  new MutationObserver(updateMap).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  async function read(url, isLive) {
+    const controller = new AbortController();
+    const timer = setTimeout(()=>controller.abort(),7500);
+    try {
+      const response = await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,cache:'no-store'});
+      if (response.ok) show(await response.json(), isLive);
+    } catch (_) { /* The dated map is embedded in the HTML. */ }
+    finally {clearTimeout(timer);}
+  }
+  if (detail) read(placesURL,false);
+  const updateMap = () => read(base+'/api/stats',true);
   updateMap();
+  if (detail) return;
   // Read-only previews, privacy opt-outs, and the statistics page never count.
   if (location.origin !== 'https://diga-deng.github.io' ||
       navigator.doNotTrack === '1' || window.doNotTrack === '1' ||
