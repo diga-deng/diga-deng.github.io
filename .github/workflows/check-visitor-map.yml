@@ -43,3 +43,12 @@ jobs:
           except Exception as e:
               print("CHECK: legacy service unavailable",type(e).__name__)
           PY
+  stage-rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Exercise the Ubuntu installer with synthetic records on loopback
+        run: /usr/bin/python3 -I server/stage_counter.py "$GITHUB_SHA" --self-test
