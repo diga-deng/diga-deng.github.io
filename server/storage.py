@@ -10,6 +10,7 @@ import re
 import sqlite3
 import time
 import uuid
+from collections import Counter, defaultdict
 from contextlib import contextmanager
 
 DB = Path(os.getenv("ATLAS_DB", "/var/lib/diga-map/views.db"))
@@ -68,7 +69,7 @@ def backup(path):
         if target.execute("PRAGMA integrity_check").fetchone()!=("ok",):
             raise ValueError("Backup integrity failure")
 
-def import_history(doc):
+def parse_history(doc):
     fields = ["day","place","country","region","city","lat","lon","views"]
     if isinstance(doc,dict):
         if doc.get("fields")!=fields or any(len(row)!=len(fields) for row in doc["rows"]):
@@ -88,6 +89,10 @@ def import_history(doc):
         if type(n) is not int or n<=0 or (day,place) in data:
             raise ValueError("Invalid or duplicate record")
         data[day,place]=n
+    return data
+
+def import_history(doc):
+    data=parse_history(doc)
     with connection() as db:
         db.execute("BEGIN IMMEDIATE")
         for d,p,n in db.execute("SELECT day,place,views FROM daily WHERE source='legacy'"):
@@ -136,6 +141,25 @@ def record(event,ip,place,browser=None,now=None):
             db.execute("INSERT OR IGNORE INTO meta VALUES('since',?)",(day,))
         return 204
 
+def public_places(rows):
+    # One pin per city. Preserve every original place key in private storage.
+    # When locations disagree, select the most frequent reported coordinate.
+    groups=Counter()
+    coordinates=defaultdict(Counter)
+    for encoded,n in rows:
+        country,region,city,lat,lon=json.loads(encoded)
+        group=country,region,city
+        groups[group]+=n
+        if city and lat is not None and lon is not None:
+            coordinates[group][round(lat),round(lon)]+=n
+    places=[]
+    for group,n in sorted(groups.items(),key=lambda pair:(-pair[1],pair[0])):
+        country,region,city=group
+        points=coordinates[group]
+        lat,lon=min(points,key=lambda xy:(-points[xy],xy)) if points else (None,None)
+        places.append(dict(country=country,region=region,city=city,views=n,lat=lat,lon=lon))
+    return places
+
 def statistics():
     since=None
     month=dt.datetime.now(dt.timezone.utc).strftime("%Y-%m")
@@ -145,12 +169,7 @@ def statistics():
         count=db.execute("SELECT count(*) FROM browsers WHERE month=?",(month,)).fetchone()[0]
         first=db.execute("SELECT value FROM meta WHERE k='since'").fetchone()
         if first: since=max(month+"-01",first[0])
-    places=[]
-    for encoded,n in rows:
-        country,region,city,lat,lon=json.loads(encoded)
-        places.append(dict(country=country,region=region,city=city,views=n,
-            lat=round(lat) if city and lat is not None else None,
-            lon=round(lon) if city and lon is not None else None))
+    places=public_places(rows)
     countries={p["country"] for p in places}-{"XX"}
     return {"pageViews":sum(p["views"] for p in places),"countryCount":len(countries),
             "uniqueBrowsers":count,"uniqueSince":since,"places":places}

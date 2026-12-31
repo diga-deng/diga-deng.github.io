@@ -2,7 +2,7 @@ name: Validate visitor map imports
 on:
   push:
     branches: [visitor-map/aws-service-20261231]
-    paths: ['visitors.js', 'server/**', '.github/workflows/check-visitor-map.yml']
+    paths: ['index.html', 'visitors.*', 'visits/**', 'qa/test_map_browser.py', 'server/**', '.github/workflows/check-visitor-map.yml']
 permissions:
   contents: read
 jobs:
@@ -15,6 +15,12 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s server -v
       - run: node --check visitors.js
+      - name: Test homepage and map with intercepted traffic and a disposable database
+        run: |
+          python3 -m venv "$RUNNER_TEMP/visitor-test"
+          "$RUNNER_TEMP/visitor-test/bin/pip" install -q --disable-pip-version-check playwright==1.52.0
+          export CHROMIUM="$(command -v google-chrome)"
+          "$RUNNER_TEMP/visitor-test/bin/python" qa/test_map_browser.py
       - name: Check the public portfolio and visitor map without making a visit
         run: |
           python3 - <<'PY'

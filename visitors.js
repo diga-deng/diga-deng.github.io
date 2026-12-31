@@ -95,7 +95,15 @@
     const points = get('[data-points]');
     const list = get('[data-list]');
     const pins = new Map();
-    list?.replaceChildren();
+    // An initial snapshot and the API can finish after someone starts reading.
+    // Reuse the actual details and summary nodes, including their open/focus state.
+    const existing = new Map();
+    const focused = list?.contains(document.activeElement) ? document.activeElement : null;
+    if (list) for (const item of list.querySelectorAll('details')) {
+      const summary = item.querySelector('summary');
+      existing.set(item.dataset.country || summary.querySelector('span').textContent, item);
+    }
+    let pos = 0;
     for (const g of state.groups) {
       const cities = new Map();
       for (const p of g.places) {
@@ -110,10 +118,13 @@
         pin.labels.add(p.city);
       }
       if (!list) continue;
-      const item = element('details');
-      const label = element('summary');
-      label.append(element('span',nameOf(g.country)),element('b',fmt(g.views)));
-      item.append(label);
+      const name = nameOf(g.country);
+      const item = existing.get(g.country) || existing.get(name) || element('details');
+      item.dataset.country = g.country;
+      const label = item.querySelector('summary') || element('summary');
+      label.replaceChildren(element('span',name),element('b',fmt(g.views)));
+      if (!label.parentNode) item.append(label);
+      while (label.nextElementSibling) label.nextElementSibling.remove();
       if (g.country !== 'XX') {
         for (const [city,n] of [...cities].sort((a,b)=>b[1]-a[1])) {
           const row = element('div');
@@ -121,8 +132,11 @@
           item.append(row);
         }
       } else item.append(element('p','These views had no country information.'));
-      list.append(item);
+      const before = list.children[pos++] || null;
+      if (item !== before) list.insertBefore(item,before);
     }
+    if (list) while (list.children.length > pos) list.lastElementChild.remove();
+    if (focused?.isConnected && focused !== document.activeElement) focused.focus({preventScroll:true});
     if (pins.size) {
       points.replaceChildren();
       for (const pin of [...pins.values()].sort((a,b)=>b.views-a.views)) {
