@@ -4,6 +4,52 @@
   if (!root) return;
   const base = 'https://diga-visitor-map.leafy-ocean-6866.chatgpt.site';
   const detail = root.hasAttribute('data-details');
+  // Optional, first-party browser count. No identifier until the visitor opts in.
+  const blocked = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+  const browserKey = 'diga:visitor-browser:v1';
+  const choiceKey = 'diga:visitor-opt-in:v1';
+  function browserForMonth() {
+    try {
+      if (blocked || localStorage.getItem(choiceKey)!=='yes') return;
+      const month = new Date().toISOString().slice(0,7);
+      let id = localStorage.getItem(browserKey) || '';
+      if (!id.startsWith(month + '/') || id.length !== 44) {
+        id = month + '/' + crypto.randomUUID();
+        localStorage.setItem(browserKey,id);
+      }
+      return id.slice(8);
+    } catch (_) { return; }
+  }
+  if (detail) {
+    const choice = root.querySelector('[data-opt-in]');
+    const note = root.querySelector('[data-choice-note]');
+    if (choice && note) {
+      const unavailable = () => {
+        choice.disabled = true;
+        choice.checked = false;
+        note.textContent = 'This browser has disabled optional counting.';
+      };
+      try {
+        if (blocked) {
+          unavailable();
+        } else {
+          choice.checked = localStorage.getItem(choiceKey)==='yes';
+          choice.addEventListener('change',()=>{
+            try {
+              if (choice.checked) {
+                localStorage.setItem(choiceKey,'yes');
+                note.textContent = 'Enabled for future homepage visits.';
+              } else {
+                localStorage.removeItem(choiceKey);
+                localStorage.removeItem(browserKey);
+                note.textContent = 'Disabled. The local identifier has been removed.';
+              }
+            } catch (_) { unavailable(); }
+          });
+        }
+      } catch (_) { unavailable(); }
+    }
+  }
   const placesURL = new URL('visits/snapshot.json', document.currentScript.src);
   const get = sel => root.querySelector(sel);
   const fmt = n => n.toLocaleString('en-US');
@@ -93,7 +139,7 @@
     const estimate = get('[data-estimate]');
     if (estimate && isLive && Number.isSafeInteger(data.uniqueBrowsers) && data.uniqueBrowsers>0 &&
         /^\d{4}-\d{2}-\d{2}$/.test(data.uniqueSince)) {
-      estimate.textContent = fmt(data.uniqueBrowsers) + ' distinct browsers since ' + data.uniqueSince + ' · estimate';
+      estimate.textContent = fmt(data.uniqueBrowsers) + (data.uniqueBrowsers===1?' opted-in browser':' opted-in browsers') + ' since ' + data.uniqueSince + ' (UTC)';
       estimate.hidden = false;
     }
   }
@@ -115,13 +161,14 @@
       navigator.doNotTrack === '1' || window.doNotTrack === '1' ||
       navigator.globalPrivacyControl === true) return;
   const id = crypto.randomUUID();
+  const browserId = browserForMonth();
   async function record(attempt = 0) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
     try {
       const response = await fetch(base + '/api/visit', {
         method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'origin',
-        headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ id }),
+        headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ id, browserId }),
         signal: controller.signal, keepalive: true
       });
       if (!response.ok) throw new Error('Statistics unavailable');
