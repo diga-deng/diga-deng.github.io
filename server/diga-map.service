@@ -7,13 +7,16 @@ StartLimitIntervalSec=120
 [Service]
 User=diga-map
 Group=diga-map
-WorkingDirectory=/opt/diga-map
+WorkingDirectory=/opt/diga-map/server
 StateDirectory=diga-map
 StateDirectoryMode=0700
 UMask=0077
-Environment=PYTHONDONTWRITEBYTECODE=1
-ExecStartPre=/opt/diga-map/venv/bin/python /opt/diga-map/preflight.py
-ExecStart=/opt/diga-map/venv/bin/gunicorn --bind 127.0.0.1:18437 --workers 1 --threads 3 --timeout 15 app:application
+Environment=PYTHONPATH=/opt/diga-map/deps
+Environment=ATLAS_GEO=/opt/diga-map/city.mmdb
+Environment=ATLAS_DB=/var/lib/diga-map/views.db
+Environment=ATLAS_ACCEPT_VISITS=no
+ExecStartPre=/usr/bin/python3 -s -S -B preflight.py
+ExecStart=/usr/bin/python3 -s -S -B -m gunicorn --bind 127.0.0.1:18437 --workers 1 --threads 3 --timeout 15 serve:application
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true
@@ -23,6 +26,15 @@ PrivateTmp=true
 PrivateDevices=true
 RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
 CapabilityBoundingSet=
+RestrictSUIDSGID=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+ProtectKernelModules=true
+LockPersonality=true
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=384M
+TasksMax=32
 
 [Install]
 WantedBy=multi-user.target

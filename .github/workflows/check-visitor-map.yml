@@ -50,5 +50,5 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Exercise the Ubuntu installer with synthetic records on loopback
-        run: /usr/bin/python3 -I server/stage_counter.py "$GITHUB_SHA" --self-test
+      - name: Verify isolated service, mainland locations and read-only restart on an ephemeral runner
+        run: /usr/bin/python3 -B server/check_install.py
