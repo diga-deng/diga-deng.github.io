@@ -54,3 +54,29 @@ jobs:
         run: /usr/bin/python3 -B server/check_install.py
       - name: Check TLS and route isolation on loopback with a disposable local certificate
         run: /usr/bin/python3 -B server/check_https.py
+  public-read-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Verify the external certificate and read the new counter without adding a visit
+        run: |
+          python3 - <<'PY'
+          import http.client, json, socket, ssl
+          host = "visits.digadeng.com"
+          origin = "https://diga-deng.github.io"
+          print("CHECK: visitor public DNS", sorted(set(socket.gethostbyname_ex(host)[2])), flush=True)
+          c = http.client.HTTPSConnection(host, timeout=12, context=ssl.create_default_context())
+          c.connect()
+          print("CHECK: verified visitor HTTPS", c.sock.version(), c.sock.getpeercert()["notAfter"])
+          c.request("GET", "/api/stats", headers={"Origin":origin})
+          r = c.getresponse()
+          assert r.status == 200 and r.getheader("Access-Control-Allow-Origin") == origin
+          d = json.loads(r.read(262144))
+          assert d["pageViews"] == sum(p["views"] for p in d["places"]) > 0
+          print("CHECK: external CORS and total", d["pageViews"], "countries", d["countryCount"])
+          c.request("OPTIONS", "/api/visit", headers={"Origin":origin, "Access-Control-Request-Method":"POST"})
+          r = c.getresponse()
+          assert r.status == 204 and r.getheader("Access-Control-Allow-Origin") == origin
+          print("CHECK: external preflight OK")
+          c.close()
+          PY
