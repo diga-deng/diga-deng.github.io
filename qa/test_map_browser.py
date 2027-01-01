@@ -150,10 +150,10 @@ class MapTests(unittest.TestCase):
         expect(seattle).to_have_count(1)
         expect(seattle.locator("b")).to_have_text("188")
         expect(p.locator("summary").filter(has_text="Location unavailable").locator("b")).to_have_text("1")
-        self.assertEqual(289, sum(map(int, p.locator("summary b").all_text_contents())))
+        self.assertEqual(295, sum(map(int, p.locator("summary b").all_text_contents())))
         titles = p.locator("[data-points] circle title").all_text_contents()
         self.assertEqual(18, len(titles))
-        self.assertEqual(243, sum(int(re.search(r"(\d+) views?$", t)[1]) for t in titles))
+        self.assertEqual(249, sum(int(re.search(r"(\d+) views?$", t)[1]) for t in titles))
         self.assertEqual(0, p.evaluate("document.documentElement.scrollWidth - innerWidth"))
         self.assertTrue(p.locator(".atlas-map").evaluate("""el=>{
             const a=el.querySelector('img').getBoundingClientRect();
@@ -167,19 +167,19 @@ class MapTests(unittest.TestCase):
                 p = self.page(width)
                 p.goto(MAP)
                 expect(p.locator("[data-stamp]")).to_have_text("All-time views")
-                self.totals(p, 289, 7)
+                self.totals(p, 295, 7)
                 self.breakdown(p)
                 expect(p.locator("[data-estimate]")).to_be_hidden()
                 self.assertEqual([], self.posts)
-                self.assertEqual(289, storage.statistics()["pageViews"])
+                self.assertEqual(295, storage.statistics()["pageViews"])
 
     def test_api_and_snapshot_fallback(self):
         self.offline = True
         for self.snapshot_down in (False, True):
             p = self.page(390)
             p.goto(MAP, wait_until="networkidle")
-            self.totals(p, 289, 7)
-            expect(p.locator("[data-stamp]")).to_have_text("Through Dec 30, 2026")
+            self.totals(p, 295, 7)
+            expect(p.locator("[data-stamp]")).to_have_text("Through Jan 1, 2027")
             self.breakdown(p)
         self.assertEqual([], self.posts)
 
@@ -189,7 +189,7 @@ class MapTests(unittest.TestCase):
         p.goto(MAP)
         expect(p.locator("details[data-country='US']")).to_have_count(1)
         self.assertEqual(1, len(self.held))
-        expect(p.locator("[data-stamp]")).to_have_text("Through Dec 30, 2026")
+        expect(p.locator("[data-stamp]")).to_have_text("Through Jan 1, 2027")
         summary = p.locator("summary").filter(has_text="United States")
         summary.focus()
         p.keyboard.press("Enter")
@@ -207,25 +207,25 @@ class MapTests(unittest.TestCase):
         for self.bad_stats in (dict(SNAP, pageViews=300),
                                dict(pageViews=1, places=[dict(SNAP["places"][0], views=1)])):
             p.goto(MAP, wait_until="networkidle")
-            self.totals(p, 289, 7)
-            expect(p.locator("[data-stamp]")).to_have_text("Through Dec 30, 2026")
+            self.totals(p, 295, 7)
+            expect(p.locator("[data-stamp]")).to_have_text("Through Jan 1, 2027")
         self.assertEqual([], self.posts)
 
     def test_normal_home_detail_then_return(self):
         p = self.page(390)
         p.goto(HOME)
-        self.totals(p, 290, 8)
+        self.totals(p, 296, 8)
         self.assertEqual(1, len(self.posts))
         self.assertEqual({"id"}, set(self.posts[0]))
         self.assertEqual(4, UUID(self.posts[0]["id"]).version)
         self.assertIsNone(p.evaluate("key=>localStorage.getItem(key)", KEY))
         p.locator(".atlas-link").click()
         expect(p).to_have_url(MAP)
-        self.totals(p, 290, 8)
+        self.totals(p, 296, 8)
         expect(p.locator("summary").filter(has_text="China").locator("b")).to_have_text("1")
         self.assertEqual(1, len(self.posts))
         p.goto(HOME)
-        self.totals(p, 291, 8)
+        self.totals(p, 297, 8)
         self.assertEqual(2, len(self.posts))
         self.assertNotEqual(self.posts[0]["id"], self.posts[1]["id"])
 
@@ -233,35 +233,11 @@ class MapTests(unittest.TestCase):
         self.lose_ack = True
         p = self.page()
         p.goto(HOME)
-        self.totals(p, 290, 8)
+        self.totals(p, 296, 8)
         p.wait_for_timeout(2600)
         self.assertEqual(2, len(self.posts))
         self.assertEqual(self.posts[0], self.posts[1])
-        self.assertEqual(290, storage.statistics()["pageViews"])
-
-    def test_opt_in_repeat_month_and_revoke(self):
-        p = self.page()
-        p.goto(MAP)
-        p.check("[data-opt-in]")
-        self.assertEqual([], self.posts)
-        self.assertIsNone(p.evaluate("key=>localStorage.getItem(key)", KEY))
-        for n in (290,291):
-            p.goto(HOME)
-            self.totals(p, n, 8)
-            expect(p.locator("[data-estimate]")).to_contain_text("1 opted-in browser since")
-        self.assertEqual(self.posts[0]["browserId"], self.posts[1]["browserId"])
-        self.assertEqual(1, storage.statistics()["uniqueBrowsers"])
-        p.evaluate("key=>localStorage.setItem(key,'2000-01/'+localStorage.getItem(key).slice(8))",KEY)
-        p.goto(HOME)
-        self.totals(p, 292, 8)
-        self.assertNotEqual(self.posts[1]["browserId"], self.posts[2]["browserId"])
-        p.goto(MAP)
-        p.uncheck("[data-opt-in]")
-        for key in (KEY, CHOICE):
-            self.assertIsNone(p.evaluate("k=>localStorage.getItem(k)", key))
-        p.goto(HOME)
-        self.totals(p, 293, 8)
-        self.assertNotIn("browserId", self.posts[-1])
+        self.assertEqual(296, storage.statistics()["pageViews"])
 
     def test_dnt_gpc_and_preview(self):
         for forced in ("Object.defineProperty(navigator,'doNotTrack',{value:'1'})",
@@ -271,24 +247,37 @@ class MapTests(unittest.TestCase):
             p.goto(HOME)
             expect(p.locator("[data-stamp]")).to_have_text("All-time views")
             p.goto(MAP)
-            expect(p.locator("[data-opt-in]")).to_be_disabled()
+            self.assertEqual(0, p.locator("[data-opt-in]").count())
         p = self.page()
         p.goto("https://preview.invalid/", wait_until="networkidle")
         self.assertEqual([], self.posts)
-        self.assertEqual(289, storage.statistics()["pageViews"])
+        self.assertEqual(295, storage.statistics()["pageViews"])
 
     def test_no_local_storage(self):
         p = self.page(init="Object.defineProperty(window,'localStorage',{get(){throw Error('disabled')}})")
         p.goto(MAP)
-        expect(p.locator("[data-opt-in]")).to_be_disabled()
+        self.assertEqual(0, p.locator("[data-opt-in]").count())
         p.goto(HOME)
-        self.totals(p, 290, 8)
+        self.totals(p, 296, 8)
         self.assertEqual({"id"}, set(self.posts[0]))
+
+    def test_old_mobile_without_randomuuid(self):
+        self.assertEqual("https://visits.digadeng.com",API)
+        p = self.page(390, init="Object.defineProperty(crypto,'randomUUID',{value:undefined})")
+        p.goto(HOME)
+        self.totals(p, 296, 8)
+        self.assertEqual(1, len(self.posts))
+        self.assertEqual(4, UUID(self.posts[0]['id']).version)
+        p.goto(MAP)
+        expect(p.locator("summary").filter(has_text="China")).to_be_visible()
+        p.locator("summary").filter(has_text="China").click()
+        expect(p.locator("details[open] div").filter(has_text='Guangzhou')).to_be_visible()
+        self.assertEqual(1, len(self.posts))
 
     def test_no_javascript(self):
         p = self.page(390, javascript=False)
         p.goto(MAP)
-        self.totals(p, 289, 7)
+        self.totals(p, 295, 7)
         self.breakdown(p)
         self.assertEqual([], self.posts)
         self.assertEqual(0, self.stats_reads)

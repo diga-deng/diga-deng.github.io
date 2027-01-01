@@ -2,54 +2,9 @@
   'use strict';
   const root = document.querySelector('[data-world]');
   if (!root) return;
-  const base = 'https://diga-visitor-map.leafy-ocean-6866.chatgpt.site';
+  const base = 'https://visits.digadeng.com';
   const detail = root.hasAttribute('data-details');
-  // Optional, first-party browser count. No identifier until the visitor opts in.
   const blocked = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
-  const browserKey = 'diga:visitor-browser:v1';
-  const choiceKey = 'diga:visitor-opt-in:v1';
-  function browserForMonth() {
-    try {
-      if (blocked || localStorage.getItem(choiceKey)!=='yes') return;
-      const month = new Date().toISOString().slice(0,7);
-      let id = localStorage.getItem(browserKey) || '';
-      if (!id.startsWith(month + '/') || id.length !== 44) {
-        id = month + '/' + crypto.randomUUID();
-        localStorage.setItem(browserKey,id);
-      }
-      return id.slice(8);
-    } catch (_) { return; }
-  }
-  if (detail) {
-    const choice = root.querySelector('[data-opt-in]');
-    const note = root.querySelector('[data-choice-note]');
-    if (choice && note) {
-      const unavailable = () => {
-        choice.disabled = true;
-        choice.checked = false;
-        note.textContent = 'This browser has disabled optional counting.';
-      };
-      try {
-        if (blocked) {
-          unavailable();
-        } else {
-          choice.checked = localStorage.getItem(choiceKey)==='yes';
-          choice.addEventListener('change',()=>{
-            try {
-              if (choice.checked) {
-                localStorage.setItem(choiceKey,'yes');
-                note.textContent = 'Enabled for future homepage visits.';
-              } else {
-                localStorage.removeItem(choiceKey);
-                localStorage.removeItem(browserKey);
-                note.textContent = 'Disabled. The local identifier has been removed.';
-              }
-            } catch (_) { unavailable(); }
-          });
-        }
-      } catch (_) { unavailable(); }
-    }
-  }
   const placesURL = new URL('visits/snapshot.json', document.currentScript.src);
   const get = sel => root.querySelector(sel);
   const fmt = n => n.toLocaleString('en-US');
@@ -78,11 +33,12 @@
       group.places.push({city,region,views,lat:number(place.lat ?? place.latitude),lon:number(place.lon ?? place.lng ?? place.longitude)});
     }
     const total = number(data.pageViews ?? data.totalViews ?? data.total ?? data.views ?? sum);
-    if (sum !== total || total < 289) return;
+    if (sum !== total || total < minimum) return;
     const groups = [...countries.values()].sort((a,b)=>b.views-a.views);
     return {groups,total,count:groups.filter(g=>g.country!=='XX').length};
   }
-  let displayed = 0;
+  const minimum = Number(get('[data-views]').textContent.replaceAll(',', ''));
+  let displayed = minimum;
   let live = false;
   function show(data, isLive) {
     const state = normalize(data);
@@ -109,7 +65,7 @@
       for (const p of g.places) {
         const key = p.city ? [p.city, p.region].filter(Boolean).join(', ') : (p.region ? p.region + ' · city unavailable' : 'City unavailable');
         cities.set(key,(cities.get(key)||0)+p.views);
-        if (!p.city || !(Math.abs(p.lat)<=86 && p.lat>=-64 && Math.abs(p.lon)<=180)) continue;
+        if (!p.city || !(Number.isFinite(p.lat) && Number.isFinite(p.lon) && Math.abs(p.lat)<=86 && p.lat>=-64 && Math.abs(p.lon)<=180)) continue;
         const xy = [(180+Math.round(p.lon))*3,(86-Math.round(p.lat))*3];
         const k = xy.join('/');
         if (!pins.has(k)) pins.set(k,{xy,views:0,labels:new Set()});
@@ -172,15 +128,23 @@
   const updateMap = () => read(base+'/api/stats',true);
   updateMap();
   if (detail || blocked) return;
-  const id = crypto.randomUUID();
-  const browserId = browserForMonth();
+  // Some older mobile browsers support random bytes but lack randomUUID.
+  function eventId() {
+    if (typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    bytes[6] = (bytes[6] & 15) | 64;
+    bytes[8] = (bytes[8] & 63) | 128;
+    const hex = Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('');
+    return [hex.slice(0,8), hex.slice(8,12), hex.slice(12,16), hex.slice(16,20), hex.slice(20)].join('-');
+  }
+  const id = eventId();
   async function record(attempt = 0) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
     try {
       const response = await fetch(base + '/api/visit', {
         method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'origin',
-        headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ id, browserId }),
+        headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ id }),
         signal: controller.signal, keepalive: true
       });
       if (!response.ok) throw new Error('Statistics unavailable');

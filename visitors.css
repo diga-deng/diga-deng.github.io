@@ -51,6 +51,3 @@
 .atlas-page details b { margin-left:auto; font-variant-numeric:tabular-nums; font-weight:inherit; }
 .atlas-page .atlas-credit { font-size:14px; }
 @media(max-width:600px) { .atlas-page .atlas-map svg { stroke-width:2.5; } }
-.visitor-card .atlas-credit { font-size:11px; line-height:1.5; margin-top:5px; }
-.atlas-page label { cursor:pointer; }
-.atlas-page input { accent-color:#123da9; }
