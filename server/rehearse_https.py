@@ -26,10 +26,10 @@ def rehearse():
         unit.write_text(unit.read_text().replace('Environment=MAP_HOST='+tls.HOST,
                         f'Environment=MAP_HOST=map.test\nLoadCredential=cert.pem:{cert}\nLoadCredential=key.pem:{key}'))
         config = work/'map.Caddyfile'
-        src = config.read_text().replace('bind tcp4/0.0.0.0','bind tcp4/127.0.0.1')
+        src = config.read_text().replace('bind 0.0.0.0','bind 127.0.0.1')
         credentials = '/run/credentials/'+tls.UNIT+'/'
         local = src[:src.index('    tls {')]+f'    tls {credentials}cert.pem {credentials}key.pem\n'+src[src.index('    header {'):]
-        assert 'bind tcp4/127.0.0.1' in local and 'issuer acme' not in local and tls.HOST not in unit.read_text()
+        assert 'bind 127.0.0.1' in local and 'issuer acme' not in local and tls.HOST not in unit.read_text()
         config.write_text(local)
         try:
             for attempt in range(2):

@@ -20,7 +20,7 @@
 }
 
 https://{$MAP_HOST}:443 {
-    bind tcp4/0.0.0.0
+    bind 0.0.0.0
     tls {
         issuer acme {
             disable_http_challenge

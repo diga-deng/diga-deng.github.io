@@ -25,9 +25,9 @@ CONF = ROOT / 'Caddyfile'
 SYSTEMCTL = '/usr/bin/systemctl'
 HASHES = {
     'install_counter.py': 'b6d6f2c9cb35bc8752c44bf2fbb8133369b53d76b92fe32d707891c3f58f49a1',
-    'check_https.py': '7569fb4811bfa55363bfd8b66dfde4f69439808cc98f2ba66fa4a4b32e2d082b',
-    'map.Caddyfile': 'ce69f140f6530665a49efc181a765889b10822b56c58131cd904229f030aca45',
-    UNIT: '828dcee4533d7ceda42af7ed36457566559f647f8dd85c5889985cdcb1f35c6b',
+    'check_https.py': '0b8096ce493848d71296b39fe4bfe6de41961c26d560ca19f1114dc8992708d4',
+    'map.Caddyfile': '16a024c820e6eebac9ce3b32bc1f12604f4ef79b653d1ae414218e97d8cf1336',
+    UNIT: '0cd908255e538cc735bc52886484384be7bf6e3be7306d6fecdcad54c04657e5',
 }
 
 

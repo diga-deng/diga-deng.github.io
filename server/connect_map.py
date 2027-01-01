@@ -16,8 +16,8 @@ import urllib.request
 import warnings
 
 SOURCE = 'https://raw.githubusercontent.com/diga-deng/diga-deng.github.io'
-INSTALL = '51dfaaebc4af2098e45e365c0543025389f20f05b9b0fe192d9f5f2b57e601fe'
-ACTIVATE = '9a818c40b5437d486e38eadb0e322ab78b3bc79c9645d6441407f19a6f71bdfc'
+INSTALL = '0e3c30b1fff1c43e9a0ac20574a1018d3ca1622f82915928b298362d09806dc8'
+ACTIVATE = '957bab53c92c9bf7c702a1a90000b632f1882d910164efefeae0e273c39bd704'
 DROP = Path('/etc/systemd/system/diga-map.service.d/50-collection.conf')
 PYTHON = '/usr/bin/python3'
 

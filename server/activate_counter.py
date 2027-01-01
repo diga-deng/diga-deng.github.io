@@ -23,8 +23,8 @@ CTL = '/usr/bin/systemctl'
 SAFE = dict(PATH='/usr/sbin:/usr/bin:/sbin:/bin', LANG='C.UTF-8', SYSTEMD_PAGER='cat')
 HASHES = {
     UNITS / MAP: '77f8c42a4dd6e234c80b84e03cb41917ade7d69c911276a5ea2fb2ebaf295319',
-    UNITS / TLS: '828dcee4533d7ceda42af7ed36457566559f647f8dd85c5889985cdcb1f35c6b',
-    Path('/opt/diga-map-https/Caddyfile'): 'ce69f140f6530665a49efc181a765889b10822b56c58131cd904229f030aca45',
+    UNITS / TLS: '0cd908255e538cc735bc52886484384be7bf6e3be7306d6fecdcad54c04657e5',
+    Path('/opt/diga-map-https/Caddyfile'): '16a024c820e6eebac9ce3b32bc1f12604f4ef79b653d1ae414218e97d8cf1336',
     CODE / 'serve.py': '2c9ae0a64b21d80de97d060fcb842db9a63067a5b77fee3e8ccf6cbe3298d923',
     CODE / 'preflight.py': '1f93ecd25c0861d968ef5f2a3af0df15a96266e0efadc1e4b1cb2b6013fe3aaa',
     CODE / 'app.py': 'b3dbcb38494cd2aac8bc5a7f394efffee4c9aeae5b32a0c47c7da7cb14598819',

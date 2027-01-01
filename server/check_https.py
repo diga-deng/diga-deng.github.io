@@ -53,9 +53,13 @@ def check():
         env = dict(PATH='/usr/bin:/bin',HOME=tmp,MAP_HOST='map.example.org')
         conf = Path(__file__).with_name('map.Caddyfile').resolve()
         subprocess.run([exe,'validate','--config',conf,'--adapter','caddyfile'],env=env,check=True)
+        # A network prefix such as tcp4/ is accepted on the web listener
+        # but can be interpreted as part of the ACME challenge hostname.
+        assert '    bind 0.0.0.0' in conf.read_text().splitlines()
+        assert 'tcp4/' not in conf.read_text()
         print('CHECK: production HTTPS configuration validated without starting it',flush=True)
         env['MAP_HOST']='map.test'
-        config=conf.read_text().replace(':443 {',':18438 {').replace('bind tcp4/0.0.0.0','bind tcp4/127.0.0.1')
+        config=conf.read_text().replace(':443 {',':18438 {').replace('bind 0.0.0.0','bind 127.0.0.1')
         config=config[:config.index('    tls {')]+'    tls cert.pem key.pem\n'+config[config.index('    header {'):]
         config=config.replace('127.0.0.1:18437','127.0.0.1:'+str(http.server_port))
         (home/'Caddyfile').write_text(config)
