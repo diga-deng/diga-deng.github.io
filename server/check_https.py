@@ -55,7 +55,7 @@ def check():
         subprocess.run([exe,'validate','--config',conf,'--adapter','caddyfile'],env=env,check=True)
         print('CHECK: production HTTPS configuration validated without starting it',flush=True)
         env['MAP_HOST']='map.test'
-        config=conf.read_text().replace(':443 {',':18438 {').replace('bind 0.0.0.0','bind 127.0.0.1')
+        config=conf.read_text().replace(':443 {',':18438 {').replace('bind tcp4/0.0.0.0','bind tcp4/127.0.0.1')
         config=config[:config.index('    tls {')]+'    tls cert.pem key.pem\n'+config[config.index('    header {'):]
         config=config.replace('127.0.0.1:18437','127.0.0.1:'+str(http.server_port))
         (home/'Caddyfile').write_text(config)

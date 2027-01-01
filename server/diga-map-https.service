@@ -1,0 +1,41 @@
+[Unit]
+Description=HTTPS for the portfolio visitor counter
+After=network-online.target diga-map.service
+Wants=network-online.target
+StartLimitIntervalSec=180
+StartLimitBurst=3
+
+[Service]
+DynamicUser=yes
+StateDirectory=diga-map-https
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/diga-map-https
+Environment=HOME=/var/lib/diga-map-https
+Environment=XDG_DATA_HOME=/var/lib/diga-map-https
+Environment=XDG_CONFIG_HOME=/var/lib/diga-map-https
+Environment=MAP_HOST=visits.digadeng.com
+ExecStart=/opt/diga-map-https/caddy run --config /opt/diga-map-https/Caddyfile --adapter caddyfile
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=15s
+UMask=0077
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+PrivateTmp=true
+PrivateDevices=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+LockPersonality=true
+MemoryMax=192M
+CPUQuota=50%
+TasksMax=48
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

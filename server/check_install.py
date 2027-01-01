@@ -52,6 +52,9 @@ assert any(p[0]=='CN' and p[2] and p[3] is not None for p in places)
         deploy.admin('/usr/bin/systemctl', 'restart', deploy.UNIT)
         deploy.verify_running(expected)
         print('CHECK: rejected write, refused reinstall, service restart preserved all data')
+        import rehearse_https
+        rehearse_https.rehearse()
+        deploy.verify_running(expected)
         deploy.admin('/usr/bin/systemctl', 'disable', '--now', deploy.UNIT)
 
 
