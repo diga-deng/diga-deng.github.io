@@ -38,6 +38,9 @@ def rehearse(cert):
         return info
     with patch.object(Path, 'lstat', fixture_lstat), patch.object(cut,'HOST','map.test'), patch.object(cut,'DISPATCH','systemd-journald.service'), \
             patch.object(cut,'HASHES',hashes), patch.object(cut,'run',local):
+        # Reset only the test service's start counter after two fresh-install starts.
+        # This gives the activation and rollback the same budget as an existing server.
+        cut.admin(cut.CTL, 'reset-failed', cut.MAP)
         ident = None
         try:
             for n in (4,4,5):
