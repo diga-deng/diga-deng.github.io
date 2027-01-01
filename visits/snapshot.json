@@ -1,6 +1,6 @@
 {
-  "through": "2026-12-30",
-  "pageViews": 289,
+  "through": "2027-01-01",
+  "pageViews": 295,
   "countryCount": 7,
   "places": [
     {
@@ -36,6 +36,14 @@
       "lon": -96
     },
     {
+      "country": "SG",
+      "region": "",
+      "city": "Singapore",
+      "views": 5,
+      "lat": 1,
+      "lon": 104
+    },
+    {
       "country": "US",
       "region": "California",
       "city": "Lamont",
@@ -44,7 +52,7 @@
       "lon": -119
     },
     {
-      "country": "SG",
+      "country": "AU",
       "region": "",
       "city": "",
       "views": 4,
@@ -52,7 +60,7 @@
       "lon": null
     },
     {
-      "country": "AU",
+      "country": "SG",
       "region": "",
       "city": "",
       "views": 4,
@@ -69,6 +77,22 @@
     },
     {
       "country": "US",
+      "region": "California",
+      "city": "Los Angeles",
+      "views": 3,
+      "lat": 34,
+      "lon": -118
+    },
+    {
+      "country": "US",
+      "region": "Florida",
+      "city": "Naples",
+      "views": 3,
+      "lat": 26,
+      "lon": -82
+    },
+    {
+      "country": "US",
       "region": "Washington",
       "city": "",
       "views": 3,
@@ -76,12 +100,12 @@
       "lon": null
     },
     {
-      "country": "US",
-      "region": "Washington",
-      "city": "Kent",
+      "country": "CA",
+      "region": "British Columbia",
+      "city": "Vancouver",
       "views": 2,
-      "lat": 47,
-      "lon": -122
+      "lat": 49,
+      "lon": -123
     },
     {
       "country": "US",
@@ -93,11 +117,11 @@
     },
     {
       "country": "US",
-      "region": "California",
-      "city": "Los Angeles",
+      "region": "Washington",
+      "city": "Bothell",
       "views": 2,
-      "lat": 34,
-      "lon": -118
+      "lat": 48,
+      "lon": -122
     },
     {
       "country": "US",
@@ -110,38 +134,38 @@
     {
       "country": "US",
       "region": "Washington",
-      "city": "Bothell",
+      "city": "Kent",
       "views": 2,
-      "lat": 48,
+      "lat": 47,
       "lon": -122
     },
     {
+      "country": "BR",
+      "region": "São Paulo",
+      "city": "São Paulo",
+      "views": 1,
+      "lat": -24,
+      "lon": -47
+    },
+    {
       "country": "CA",
-      "region": "British Columbia",
-      "city": "Vancouver",
-      "views": 2,
-      "lat": 49,
-      "lon": -123
+      "region": "Ontario",
+      "city": "Toronto",
+      "views": 1,
+      "lat": 44,
+      "lon": -79
     },
     {
-      "country": "SG",
+      "country": "GB",
       "region": "",
-      "city": "Singapore",
-      "views": 2,
-      "lat": 1,
-      "lon": 104
+      "city": "",
+      "views": 1,
+      "lat": null,
+      "lon": null
     },
     {
-      "country": "US",
-      "region": "Florida",
-      "city": "Naples",
-      "views": 2,
-      "lat": 26,
-      "lon": -82
-    },
-    {
-      "country": "XX",
-      "region": "",
+      "country": "GB",
+      "region": "England",
       "city": "",
       "views": 1,
       "lat": null,
@@ -158,10 +182,82 @@
     {
       "country": "US",
       "region": "California",
+      "city": "",
+      "views": 1,
+      "lat": null,
+      "lon": null
+    },
+    {
+      "country": "US",
+      "region": "California",
       "city": "Alameda",
       "views": 1,
       "lat": 38,
       "lon": -122
+    },
+    {
+      "country": "US",
+      "region": "California",
+      "city": "Colton",
+      "views": 1,
+      "lat": 34,
+      "lon": -117
+    },
+    {
+      "country": "US",
+      "region": "California",
+      "city": "Cupertino",
+      "views": 1,
+      "lat": 37,
+      "lon": -122
+    },
+    {
+      "country": "US",
+      "region": "California",
+      "city": "Fontana",
+      "views": 1,
+      "lat": 34,
+      "lon": -117
+    },
+    {
+      "country": "US",
+      "region": "California",
+      "city": "Oakland",
+      "views": 1,
+      "lat": 38,
+      "lon": -122
+    },
+    {
+      "country": "US",
+      "region": "Idaho",
+      "city": "",
+      "views": 1,
+      "lat": null,
+      "lon": null
+    },
+    {
+      "country": "US",
+      "region": "Iowa",
+      "city": "Council Bluffs",
+      "views": 1,
+      "lat": 41,
+      "lon": -96
+    },
+    {
+      "country": "US",
+      "region": "New York",
+      "city": "New York",
+      "views": 1,
+      "lat": 41,
+      "lon": -74
+    },
+    {
+      "country": "US",
+      "region": "New York",
+      "city": "Queens",
+      "views": 1,
+      "lat": 41,
+      "lon": -74
     },
     {
       "country": "US",
@@ -181,99 +277,11 @@
     },
     {
       "country": "US",
-      "region": "California",
-      "city": "Oakland",
-      "views": 1,
-      "lat": 38,
-      "lon": -122
-    },
-    {
-      "country": "CA",
-      "region": "Ontario",
-      "city": "Toronto",
-      "views": 1,
-      "lat": 44,
-      "lon": -79
-    },
-    {
-      "country": "US",
-      "region": "New York",
-      "city": "Queens",
-      "views": 1,
-      "lat": 41,
-      "lon": -74
-    },
-    {
-      "country": "US",
-      "region": "Idaho",
-      "city": "",
-      "views": 1,
-      "lat": null,
-      "lon": null
-    },
-    {
-      "country": "US",
       "region": "Washington",
       "city": "Bellevue",
       "views": 1,
       "lat": 48,
       "lon": -122
-    },
-    {
-      "country": "US",
-      "region": "California",
-      "city": "",
-      "views": 1,
-      "lat": null,
-      "lon": null
-    },
-    {
-      "country": "US",
-      "region": "New York",
-      "city": "New York",
-      "views": 1,
-      "lat": 41,
-      "lon": -74
-    },
-    {
-      "country": "US",
-      "region": "California",
-      "city": "Fontana",
-      "views": 1,
-      "lat": 34,
-      "lon": -117
-    },
-    {
-      "country": "GB",
-      "region": "England",
-      "city": "",
-      "views": 1,
-      "lat": null,
-      "lon": null
-    },
-    {
-      "country": "US",
-      "region": "Iowa",
-      "city": "Council Bluffs",
-      "views": 1,
-      "lat": 41,
-      "lon": -96
-    },
-    {
-      "country": "BR",
-      "region": "São Paulo",
-      "city": "São Paulo",
-      "views": 1,
-      "lat": -24,
-      "lon": -47
-    },
-    {
-      "country": "US",
-      "region": "California",
-      "city": "Colton",
-      "views": 1,
-      "lat": 34,
-      "lon": -117
     },
     {
       "country": "US",
@@ -284,7 +292,7 @@
       "lon": -122
     },
     {
-      "country": "GB",
+      "country": "XX",
       "region": "",
       "city": "",
       "views": 1,
