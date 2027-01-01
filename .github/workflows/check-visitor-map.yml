@@ -21,6 +21,51 @@ jobs:
           "$RUNNER_TEMP/visitor-test/bin/pip" install -q --disable-pip-version-check playwright==1.52.0
           export CHROMIUM="$(command -v google-chrome)"
           "$RUNNER_TEMP/visitor-test/bin/python" qa/test_map_browser.py
+      - name: Verify public visitor map in Chrome without sending any visit
+        run: |
+          export CHROMIUM="$(command -v google-chrome)"
+          "$RUNNER_TEMP/visitor-test/bin/python" - <<'PY'
+          import json, os, uuid
+          from playwright.sync_api import sync_playwright
+          base = 'https://diga-deng.github.io'
+          api = 'https://visits.digadeng.com/api'
+          with sync_playwright() as p:
+              browser = p.chromium.launch(executable_path=os.environ['CHROMIUM'])
+              for path, width in [('/', 1280), ('/visits/', 390)]:
+                  context = browser.new_context(viewport=dict(width=width, height=844), service_workers='block')
+                  page = context.new_page()
+                  events, problems, responses = [], [], []
+                  def route(h):
+                      req = h.request
+                      if req.method == 'POST' and req.url == api+'/visit':
+                          events.append(req.post_data)
+                          return h.fulfill(status=204, headers={'Access-Control-Allow-Origin':base,'Cache-Control':'no-store'})
+                      if req.method == 'GET' and (req.url.startswith(base+'/') or req.url==api+'/stats'):
+                          return h.continue_()
+                      if 'chatgpt.site' in req.url or req.method=='POST':
+                          problems.append('unexpected destination or POST')
+                      return h.abort()
+                  context.route('**/*', route)
+                  page.on('pageerror', lambda e: problems.append(str(e)[:100]))
+                  page.on('response',lambda r: responses.append(r) if r.url==api+'/stats' else None)
+                  assert page.goto(base+path,wait_until='domcontentloaded').status==200
+                  page.wait_for_function("""document.querySelector('[data-stamp]')?.textContent==='All-time views'""",timeout=20000)
+                  assert responses and responses[0].status==200
+                  assert responses[0].headers.get('access-control-allow-origin')==base
+                  data=responses[0].json()
+                  assert data['pageViews']>=295 and data['pageViews']==sum(p['views'] for p in data['places'])
+                  assert int(page.locator('[data-views]').inner_text().replace(',',''))>=data['pageViews']
+                  assert page.locator('[data-points] circle').count()>0
+                  assert page.locator('script[src*="visitors.js?v=20270102-aws"]').count()==1
+                  if path=='/':
+                      assert len(events)==1 and uuid.UUID(json.loads(events[0])['id']).version==4
+                  else:
+                      assert not events and page.locator('[data-list] details').count()>0
+                  assert not problems, problems
+                  print('CHECK: published map', path, width, 'live views',data['pageViews'],'CN views', sum(p['views'] for p in data['places'] if p['country']=='CN'), 'intercepted', len(events))
+                  context.close()
+              browser.close()
+          PY
       - name: Check the public portfolio and visitor map without making a visit
         run: |
           python3 - <<'PY'
@@ -30,7 +75,7 @@ jobs:
                   assert r.status==200
                   return r.read().decode("utf8")
           home="https://diga-deng.github.io/"
-          for path,fragment in [("","data-world"),("visits/","data-details"),("visits/world.svg","World coastlines"),("visitors.js?v=20261231-map","function normalize"),("visitors.css?v=20261231-map",".atlas-panel")]:
+          for path,fragment in [("","data-world"),("visits/","data-details"),("visits/world.svg","World coastlines"),("visitors.js?v=20270102-aws","function normalize"),("visitors.css?v=20261231-map",".atlas-panel")]:
               assert fragment in read(home+path),path
               print("CHECK: live",path or "/")
           snap=json.loads(read(home+"visits/snapshot.json"))
