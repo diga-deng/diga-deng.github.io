@@ -54,6 +54,7 @@ assert any(p[0]=='CN' and p[2] and p[3] is not None for p in places)
         print('CHECK: rejected write, refused reinstall, service restart preserved all data')
         import rehearse_https
         rehearse_https.rehearse()
+        expected['pageViews'] = expected['places'][0]['views'] = 5
         deploy.verify_running(expected)
         deploy.admin('/usr/bin/systemctl', 'disable', '--now', deploy.UNIT)
 

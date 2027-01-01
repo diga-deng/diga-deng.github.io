@@ -39,5 +39,7 @@ def rehearse():
                 assert tls.identity(h, tls.UNIT) == running
             assert not h['call']('ss', '-H', '-lun', 'sport = :443')
             print('CHECK: verified HTTPS systemd isolation, retry, CORS and read-only mode')
+            import rehearse_activation
+            rehearse_activation.rehearse(cert)
         finally:
             h['admin'](tls.SYSTEMCTL, 'disable', '--now', tls.UNIT)
