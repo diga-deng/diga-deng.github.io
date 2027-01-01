@@ -27,7 +27,16 @@ def rehearse(cert):
         if cmd[0] == '/usr/bin/curl' and '--resolve' in cmd:
             cmd = (*cmd[:-1], '--cacert', str(cert), cmd[-1])
         return original(*cmd, **kwargs)
-    with patch.object(cut,'HOST','map.test'), patch.object(cut,'DISPATCH','systemd-journald.service'), \
+    # Hosted runners share /opt with the runner group. Simulate the stock
+    # Ubuntu parent mode only here, while verifying the real installed files.
+    actual_lstat = Path.lstat
+    def fixture_lstat(path):
+        info = actual_lstat(path)
+        if path == Path('/opt'):
+            assert path.is_dir() and path.resolve() == path
+            return actual_lstat(Path('/'))
+        return info
+    with patch.object(Path, 'lstat', fixture_lstat), patch.object(cut,'HOST','map.test'), patch.object(cut,'DISPATCH','systemd-journald.service'), \
             patch.object(cut,'HASHES',hashes), patch.object(cut,'run',local):
         ident = None
         try:
